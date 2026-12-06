@@ -1,0 +1,178 @@
+/* ==========================================================================
+   base.css
+   Design tokens (colors, fonts, spacing) + global typography + shared
+   utilities such as buttons, eyebrows and the scroll-reveal helper.
+   Bootstrap 5 gives us the grid; everything visual comes from this file.
+   ========================================================================== */
+
+:root {
+  /* ---- Colors (estimated from the reference video) ---- */
+  --cream: #eae3d9;        /* main page background */
+  --sand: #ddd3c4;        /* alternate section background */
+  --offwhite: #f3eee7;     /* nav bar when scrolled, cards */
+  --terracotta: #8a4a3a;   /* accent: italic words, CTA band, buttons */
+  --terracotta-dark: #6f3a2d;
+  --charcoal: #1c1a19;     /* footer, dark buttons */
+  --ink: #2a2523;          /* body text */
+  --muted: #6f655e;        /* secondary text */
+  --line: rgba(42, 37, 35, 0.16); /* hairline dividers */
+  --gold: #c9a05a;         /* House of Stones accent */
+
+  /* ---- Fonts ---- */
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
+  --font-stone: "Syne", "Inter", sans-serif; /* wide bold font for House of Stones */
+
+  /* ---- Layout ---- */
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);   /* left/right page padding */
+  --section-y: clamp(4.5rem, 10vw, 9rem);  /* vertical section padding */
+  --nav-h: 72px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---- Reset-ish ---- */
+html { scroll-behavior: smooth; }            /* smooth anchor scrolling */
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--terracotta); color: #fff; }
+
+/* Anchored sections should not hide under the fixed navbar */
+[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
+
+/* ---- Typography ---- */
+.display,
+.h-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.display--xl { font-size: clamp(3.2rem, 8.5vw, 7.4rem); }
+.display--lg { font-size: clamp(2.5rem, 5.6vw, 4.8rem); }
+.display--md { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.display--sm { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+
+/* Italic terracotta emphasis used inside headings, e.g. "<em>your space.</em>" */
+.display em, .h-serif em { font-style: italic; color: var(--terracotta); }
+.on-dark .display em { color: inherit; }
+
+/* Small uppercase monospace label above headings */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 1.4rem;
+}
+.lead-copy { color: var(--muted); max-width: 34rem; font-size: 0.98rem; }
+.micro {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- Layout helpers ---- */
+.section { padding: var(--section-y) var(--gutter); position: relative; }
+.section--sand { background: var(--sand); }
+.section--offwhite { background: var(--offwhite); }
+.section--tight { padding-top: calc(var(--section-y) * 0.6); padding-bottom: calc(var(--section-y) * 0.6); }
+.hairline { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* ---- Buttons ----
+   .btn-etara is the base. Add a modifier for colour. */
+.btn-etara {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease),
+              border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.btn-etara i { transition: transform 0.35s var(--ease); font-size: 0.9rem; }
+.btn-etara:hover i { transform: translateX(5px); }  /* arrow nudge on hover */
+.btn-etara--terracotta { background: var(--terracotta); color: #fff; }
+.btn-etara--terracotta:hover { background: var(--terracotta-dark); color: #fff; }
+.btn-etara--light { background: #fff; color: var(--charcoal); }
+.btn-etara--light:hover { background: var(--charcoal); color: #fff; }
+.btn-etara--dark { background: var(--charcoal); color: #fff; }
+.btn-etara--dark:hover { background: var(--terracotta); color: #fff; }
+.btn-etara--outline { border-color: rgba(28, 26, 25, 0.55); }
+.btn-etara--outline:hover { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+.btn-etara--ghost-light { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+.btn-etara--ghost-light:hover { background: #fff; color: var(--charcoal); }
+.btn-etara--gold { background: var(--gold); color: var(--charcoal); }
+.btn-etara--gold:hover { background: #fff; }
+
+/* Text link with underline animation */
+.link-quiet {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--muted);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease), color 0.3s;
+  padding-bottom: 2px;
+}
+.link-quiet:hover { background-size: 100% 1px; color: var(--terracotta); }
+
+/* ---- Images ---- */
+.ph-img { width: 100%; height: 100%; object-fit: cover; }   /* fill a ratio box */
+.ratio-34 { aspect-ratio: 3 / 4; }
+.ratio-45 { aspect-ratio: 4 / 5; }
+.ratio-169 { aspect-ratio: 16 / 9; }
+.ratio-43 { aspect-ratio: 4 / 3; }
+.frame { position: relative; overflow: hidden; background: var(--sand); }
+.frame img { transition: transform 1.2s var(--ease); }
+.frame:hover img { transform: scale(1.04); }   /* slow zoom on hover */
+
+/* Small watermark logo placed on top of project photographs */
+.watermark {
+  position: absolute; top: 0.9rem; right: 0.9rem;
+  width: 22px; opacity: 0.75; pointer-events: none;
+  filter: brightness(0) invert(1);
+}
+
+/* ---- Scroll reveal ----
+   reveal.js adds .is-in when the element enters the viewport. */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: 0.12s; }
+.reveal[data-delay="2"] { transition-delay: 0.24s; }
+.reveal[data-delay="3"] { transition-delay: 0.36s; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Keyboard focus ring (accessibility) */
+:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+
+/* Bootstrap rows use negative side margins. Cap the gutter so a row inside
+   a .section never pokes out of the page padding (prevents sideways scroll). */
+.section .row, .cta-band .row { --bs-gutter-x: min(3rem, calc(var(--gutter) * 2)); }

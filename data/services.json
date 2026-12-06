@@ -1,0 +1,38 @@
+[
+  {
+    "id": "architecture",
+    "no": "01",
+    "title": "Architecture",
+    "short": "Homes planned from the layout up, like Siddham, a G+1 residence in Bhilwara, facade to interiors.",
+    "long": "We plan the home from the first layout to the final facade, so structure, light and circulation work together before any interior decision is made.",
+    "points": ["Concept and layout planning", "Facade and elevation design", "Working drawings and approvals support"],
+    "image": "assets/images/svc-architecture.jpg"
+  },
+  {
+    "id": "interior-design",
+    "no": "02",
+    "title": "Interior design",
+    "short": "Living spaces, bedrooms and wardrobes: custom wall detailing, layered lighting and curated textures.",
+    "long": "Every room is designed around the people who live in it, with custom detailing, layered lighting and textures that age well.",
+    "points": ["Living, bedroom and kitchen interiors", "Custom wall and wardrobe detailing", "Lighting and material palettes"],
+    "image": "assets/images/svc-interior.jpg"
+  },
+  {
+    "id": "space-planning",
+    "no": "03",
+    "title": "Space planning",
+    "short": "Rooms shaped as one continuous journey. Every line has a destination, every space has a purpose.",
+    "long": "We shape rooms as one continuous journey, so every line leads somewhere and every space has a clear purpose.",
+    "points": ["Furniture and flow planning", "Storage and utility zoning", "3D visualisation of the layout"],
+    "image": "assets/images/svc-planning.jpg"
+  },
+  {
+    "id": "execution",
+    "no": "04",
+    "title": "Execution",
+    "short": "On-site supervision, stage by stage, until the space is ready to live in.",
+    "long": "The studio stays on site until the work is finished, checking each stage against the drawings.",
+    "points": ["Site supervision", "Vendor and material coordination", "Final handover and snag check"],
+    "image": "assets/images/svc-execution.jpg"
+  }
+]

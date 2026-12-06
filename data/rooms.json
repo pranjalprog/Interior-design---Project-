@@ -1,0 +1,126 @@
+[
+  {
+    "id": "niche-wall",
+    "tab": "Niche wall",
+    "image": "assets/images/room-niche.jpg",
+    "hotspots": [
+      {
+        "id": "niches",
+        "x": 44,
+        "y": 40,
+        "label": "Arched niches",
+        "kicker": "Architectural detail",
+        "tag": "Architectural detail",
+        "title": "Arched niches",
+        "desc": "Backlit arched recesses set into the wall panels.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed"
+      },
+      {
+        "id": "wall",
+        "x": 24,
+        "y": 58,
+        "label": "Wall",
+        "kicker": "Wall panelling",
+        "tag": "Wall panelling",
+        "title": "Wall",
+        "desc": "Fluted wall panels in a warm neutral tone.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed"
+      },
+      {
+        "id": "lighting",
+        "x": 30,
+        "y": 17,
+        "label": "Lighting",
+        "kicker": "Ambient lighting",
+        "tag": "Ambient lighting",
+        "title": "Lighting",
+        "desc": "Recessed ceiling cove carrying a linear light.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed"
+      },
+      {
+        "id": "furniture",
+        "x": 80,
+        "y": 86,
+        "label": "Furniture",
+        "kicker": "Seating",
+        "tag": "Seating",
+        "title": "Furniture",
+        "desc": "Curved modular sofa in a soft neutral fabric.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed"
+      },
+      {
+        "id": "stone",
+        "x": 60,
+        "y": 96,
+        "label": "Stone",
+        "kicker": "Stone surface",
+        "tag": "Stone surface",
+        "title": "Stone",
+        "desc": "Veined stone table tops in dark and white tones.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed",
+        "stoneLink": true
+      }
+    ]
+  },
+  {
+    "id": "media-wall",
+    "tab": "Media wall",
+    "image": "assets/images/room-media.svg",
+    "hotspots": [
+      {
+        "id": "panel",
+        "x": 40,
+        "y": 30,
+        "label": "Media panel",
+        "kicker": "Joinery",
+        "tag": "Joinery",
+        "title": "Media panel",
+        "desc": "Concealed storage behind a full-height panel wall.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed"
+      },
+      {
+        "id": "cove",
+        "x": 60,
+        "y": 10,
+        "label": "Cove light",
+        "kicker": "Ambient lighting",
+        "tag": "Ambient lighting",
+        "title": "Cove light",
+        "desc": "Warm indirect light along the ceiling edge.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed"
+      },
+      {
+        "id": "seat",
+        "x": 50,
+        "y": 76,
+        "label": "Seating",
+        "kicker": "Seating",
+        "tag": "Seating",
+        "title": "Seating",
+        "desc": "Low profile seating set for a long viewing distance.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed"
+      },
+      {
+        "id": "floor",
+        "x": 30,
+        "y": 92,
+        "label": "Floor stone",
+        "kicker": "Stone surface",
+        "tag": "Stone surface",
+        "title": "Floor stone",
+        "desc": "Honed stone flooring that carries the room tone.",
+        "material": "To be confirmed",
+        "finish": "To be confirmed",
+        "stoneLink": true
+      }
+    ]
+  }
+]

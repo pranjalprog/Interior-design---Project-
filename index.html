@@ -1,11 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>House of Etara and House of stones</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Etara × House of Stones</title>
+  <meta name="description" content="Two specialists, one place to start: Studio Etara (architecture and interiors) and House of Stones (stone and materials).">
+  <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Cormorant Garamond (headings), Inter (body), Space Mono (labels), Syne (House of Stones) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&family=Space+Mono&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (grid + navbar behaviour) and Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Our own styles (order matters: base first, responsive last) -->
+  <link href="assets/css/base.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+  <link href="assets/css/responsive.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Welcome to my website</h1>
+<body class="">
+
+
+  <!-- ===== ENTRY SPLIT SCREEN: choose Studio Etara or House of Stones ===== -->
+  <main class="split">
+    <p class="split__badge">Two specialists &middot; one place to start</p>
+
+    <!-- Left half: Studio Etara -> home.html. Hover = this half grows (like the reference). -->
+    <a class="split__half split__half--studio" href="home.html" aria-label="Explore Studio Etara">
+      <div class="split__bg" data-slideshow data-effect="fade" data-interval="2800">
+        <video data-slide src="assets/videos/studio-a.mp4" poster="assets/images/split-studio-2.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <img data-slide src="assets/images/split-studio-1.jpg" alt="">
+        <img data-slide src="assets/images/split-studio-3.jpg" alt="">
+        <img data-slide src="assets/images/split-studio-2.jpg" alt="">
+        <video data-slide src="assets/videos/studio-wall.mp4" poster="assets/images/sub-2.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <video data-slide src="assets/videos/studio-niche.mp4" poster="assets/images/sub-3.jpg" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <img class="split__logo" src="assets/icons/logo-mark.svg" alt="">
+      <div class="split__content">
+        <h1 class="split__title-studio"><span class="w">Studio</span> <span class="w">Etara</span></h1>
+        <p class="split__sub">Architecture &amp; interiors</p>
+        <p class="split__tag">Design my space.</p>
+        <span class="btn-etara btn-etara--terracotta">Explore Studio Etara <i class="bi bi-arrow-right"></i></span>
+      </div>
+    </a>
+
+    <!-- Right half: House of Stones -> link set in assets/js/config.js -->
+    <a class="split__half split__half--stone" href="#" data-hos-link aria-label="Explore House of Stones">
+      <div class="split__bg" data-slideshow data-effect="fade" data-interval="2600">
+        <video data-slide src="assets/videos/stone-hand.mp4" poster="assets/images/split-stone-2.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <video data-slide src="assets/videos/stone-a.mp4" poster="assets/images/split-stone-2.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <img data-slide src="assets/images/split-stone-1.jpg" alt="">
+        <video data-slide src="assets/videos/stone-b.mp4" poster="assets/images/split-stone-1.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <video data-slide src="assets/videos/stone-slab.mp4" poster="assets/images/split-stone-2.jpg" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <img class="split__logo split__logo--hos" src="assets/icons/logo-hos.svg" alt="House of Stones logo">
+      <div class="split__content">
+        <h2 class="split__title-stone"><span class="w">House</span> <span class="w">of</span> <span class="w">Stones</span></h2>
+        <p class="split__sub">Stone &amp; materials</p>
+        <p class="split__tag">Help me choose my materials.</p>
+        <span class="btn-etara btn-etara--light">Explore House of Stones <i class="bi bi-arrow-right"></i></span>
+      </div>
+    </a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/slideshow.js" defer></script>
+  <script src="assets/js/accordion.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/stepper.js" defer></script>
+  <script src="assets/js/hotspots.js" defer></script>
+  <script src="assets/js/slider.js" defer></script>
+  <script src="assets/js/tabs.js" defer></script>
+  <script src="assets/js/testimonials.js" defer></script>
+  <script src="assets/js/services-page.js" defer></script>
+  <script src="assets/js/project-page.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
 </body>
 </html>

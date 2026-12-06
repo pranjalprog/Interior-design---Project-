@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Etara | Architecture & Interior Design, Bhilwara</title>
+  <meta name="description" content="Studio Etara designs homes and interiors in Bhilwara, Rajasthan, from first plan to final detail.">
+  <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Cormorant Garamond (headings), Inter (body), Space Mono (labels), Syne (House of Stones) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&family=Space+Mono&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (grid + navbar behaviour) and Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Our own styles (order matters: base first, responsive last) -->
+  <link href="assets/css/base.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+  <link href="assets/css/pages.css" rel="stylesheet">
+  <link href="assets/css/responsive.css" rel="stylesheet">
+</head>
+<body class="has-hero">
+  <!-- Header is injected by assets/js/components.js -->
+  <div id="site-header"></div>
+
+  <!-- ===== HERO (slideshow.js) ===== -->
+  <main>
+  <section class="hero" data-slideshow data-interval="5500">
+    <div class="hero__slide" data-slide><video src="assets/videos/hero-lamp.mp4" poster="assets/images/hero-1.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+    <div class="hero__slide" data-slide><img src="assets/images/hero-2.jpg" alt="Interior"></div>
+    <div class="hero__slide" data-slide><img src="assets/images/hero-3.jpg" alt="Interior"></div>
+    <div class="hero__slide" data-slide><img src="assets/images/hero-4.jpg" alt="Interior"></div>
+    <div class="hero__dots" data-slide-dots></div>
+    <div class="hero__inner">
+      <div>
+        <p class="eyebrow">Architecture &middot; Interiors &middot; Execution</p>
+        <h1>We design <em>your space.</em></h1>
+      </div>
+      <div class="hero__side">
+        <p>The art of subtle living. Homes and interiors, designed and built by Studio Etara in Bhilwara.</p>
+        <div class="hero__ctas">
+          <a class="btn-etara btn-etara--terracotta" href="contact.html">Start a project <i class="bi bi-arrow-right"></i></a>
+          <a class="btn-etara btn-etara--ghost-light" href="work.html">Our work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ACCORDION (accordion.js + data/services.json) ===== -->
+  <section class="section" id="services">
+    <div class="row align-items-end g-4 mb-5">
+      <div class="col-lg-3"><p class="eyebrow m-0 reveal">What we do</p></div>
+      <div class="col-lg-9 reveal"><h2 class="display display--lg">Architecture &amp; interior design, <em>from first plan to final detail.</em></h2></div>
+    </div>
+    <div class="acc" data-render="services-accordion"><p class="loading-note">Loading&hellip;</p></div>
+  </section>
+
+  <!-- ===== SPACES WE'VE DESIGNED (pinned horizontal showcase: hscroll.js + gallery.js + data/projects.json) ===== -->
+  <section class="hgal" id="work" data-hscroll>
+    <div class="hgal__sticky">
+      <div class="hgal__head">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="display">Spaces <em>we&rsquo;ve designed.</em></h2>
+        <p class="lead-copy mt-3">Residences, kitchens, bedrooms and wardrobes &mdash; in the studio&rsquo;s own words.</p>
+        <a class="hgal__all" href="work.html">All work <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="hgal__view">
+        <div class="hgal__track" data-render="projects-track"><p class="loading-note">Loading&hellip;</p></div>
+      </div>
+      <p class="hgal__hint">Scroll</p>
+    </div>
+  </section>
+
+  <!-- ===== FROM DRAWING TO REALITY (sticky scroll, stepper.js) ===== -->
+  <section class="dtr" id="drawing-to-reality" data-stepper>
+    <div class="dtr__sticky">
+      <div>
+        <p class="eyebrow">Studio Etara</p>
+        <h2 class="display display--lg">From drawing <br><em>to reality.</em></h2>
+        <p class="lead-copy mt-3" style="font-size:.8rem">Every space begins as an idea. We bring it to life.</p>
+        <ul class="dtr__steps">
+          <li class="dtr__step is-active"><b>Drawing</b><small>The idea, in line.</small></li>
+          <li class="dtr__step"><b>Design</b><small>The idea, in form.</small></li>
+          <li class="dtr__step"><b>Reality</b><small>The finished room.</small></li>
+        </ul>
+      </div>
+      <div class="dtr__stage">
+        <span class="dtr__tag">[ Architectural drawing ] Prototype</span>
+        <img class="dtr__img is-active" src="assets/images/draw-1.jpg" alt="Architectural drawing">
+        <img class="dtr__img" src="assets/images/draw-2.jpg" alt="3D design render">
+        <img class="dtr__img" src="assets/images/draw-3.jpg" alt="Finished room">
+      </div>
+      <p class="dtr__caption">Drawing, design and the finished room: the same space at each stage.</p>
+    </div>
+  </section>
+
+  <!-- ===== THE ART OF SUBTLE LIVING (eyebrow far left, heading + text centred) ===== -->
+  <section class="section" id="philosophy">
+    <div class="philo">
+      <p class="eyebrow philo__eyebrow reveal">Studio Etara</p>
+      <div class="philo__body">
+        <h2 class="display display--lg reveal">The art of <em>subtle living.</em></h2>
+        <p class="lead-copy mt-4 reveal" data-delay="1">An architecture and interior design studio in Bhilwara, Rajasthan. We design homes and interiors around the people who live in them &mdash; and stay on site until they&rsquo;re finished.</p>
+      </div>
+    </div>
+    <div class="trio">
+      <figure class="reveal"><div class="frame"><img class="ph-img" src="assets/images/sub-1.jpg" alt="Minimal interior" loading="lazy"></div>
+        <figcaption><b>Minimal.</b><span>Clean lines, nothing unnecessary.</span></figcaption></figure>
+      <figure class="reveal" data-delay="1"><div class="frame"><img class="ph-img" src="assets/images/sub-2.jpg" alt="Modern interior" loading="lazy"></div>
+        <figcaption><b>Modern.</b><span>Custom detailing and curated textures.</span></figcaption></figure>
+      <figure class="reveal" data-delay="2"><div class="frame"><img class="ph-img" src="assets/images/sub-3.jpg" alt="Timeless interior" loading="lazy"></div>
+        <figcaption><b>Timeless.</b><span>Soft tones and ambient light that stay.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ===== EXPLORE A ROOM (built by assets/js/hotspots.js from data/rooms.json) ===== -->
+  <section class="section section--sand" id="explore">
+    <div class="room" data-room><p class="loading-note">Loading&hellip;</p></div>
+  </section>
+
+  <!-- ===== MATERIALS & FURNISHINGS ===== -->
+  <section class="section" id="details">
+    <div class="details">
+      <div class="reveal">
+        <p class="eyebrow">Optional &mdash; materials &amp; furnishings</p>
+        <h2 class="display display--md">Want us to take care of <em>the details too?</em></h2>
+        <p class="lead-copy mt-4" style="font-size:.82rem">We design your space. And if you want, we can take care of the materials and furniture too &mdash; one studio, one point of contact.</p>
+        <a class="btn-etara btn-etara--outline mt-4" href="contact.html?addon=materials">Include materials &amp; furnishings <i class="bi bi-arrow-right"></i></a>
+        <p class="mt-4"><a class="link-quiet" href="#" data-hos-link>Explore materials &amp; furnishings &mdash; store at House of Stones &nearr;</a></p>
+      </div>
+      <div class="details__cards">
+        <figure class="reveal"><div class="frame"><img class="ph-img" src="assets/images/mat-1.jpg" alt="Materials" loading="lazy"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
+          <b>Materials</b><span>Stone, marble and surfaces chosen for every room, worked out with House of Stones in Bhilwara.</span></figure>
+        <figure class="reveal" data-delay="1"><div class="frame"><img class="ph-img" src="assets/images/mat-2.jpg" alt="Furniture" loading="lazy"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
+          <b>Furniture</b><span>Sofas, beds and pieces selected to fit the design, not just the room.</span></figure>
+        <figure class="reveal" data-delay="2"><div class="frame"><img class="ph-img" src="assets/images/mat-3.jpg" alt="Finishing" loading="lazy"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
+          <b>Finishing</b><span>Panels, handles, lighting and the last details that make a space feel complete.</span></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DESIGNED IN THE STUDIO. BUILT ON SITE. ===== -->
+  <section class="section section--sand" id="process">
+    <div class="about">
+      <div class="reveal">
+        <p class="eyebrow">About</p>
+        <h2 class="display display--md">Designed in the studio. <br><em>Built on site.</em></h2>
+        <p class="lead-copy mt-4" style="font-size:.82rem">The art of subtle living. Every Studio Etara space is designed around what the client truly wants &mdash; then seen through, stage by stage, until it&rsquo;s ready to live in.</p>
+        <div class="team-ph">
+          <img class="ph-img" src="assets/images/team.svg" alt="Studio team" loading="lazy">
+          <span class="tag">The studio team &middot; photograph to be added</span>
+        </div>
+      </div>
+      <div class="reveal" data-delay="1">
+        <p class="quote-serif">&ldquo;bas 5 minute mein wapis aaya&rdquo;</p>
+        <p class="micro">The final photos never show the site-day moments &mdash; Studio Etara, &ldquo;Just another day on site&rdquo;</p>
+        <div class="reel" data-slideshow data-interval="2600">
+          <img data-slide src="assets/images/site-1.jpg" alt="Site photo" loading="lazy">
+          <img data-slide src="assets/images/site-2.jpg" alt="Site photo" loading="lazy">
+          <img data-slide src="assets/images/site-3.jpg" alt="Site photo" loading="lazy">
+          <img data-slide src="assets/images/site-4.jpg" alt="Site photo" loading="lazy">
+          <div class="reel__cap">From foundation to finish &mdash; every layer holds a story.</div>
+        </div>
+        <p class="micro mt-4">The process vs. the project &mdash; drag to compare</p>
+        <div class="ba">
+          <img src="assets/images/project-final.jpg" alt="Finished room" loading="lazy">
+          <img class="ba__top" src="assets/images/process-site.jpg" alt="Room under construction" loading="lazy">
+          <span class="ba__tag ba__tag--l">The process</span><span class="ba__tag ba__tag--r">The project</span>
+          <div class="ba__handle"></div>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the process and the finished project">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS (dummy text from data/testimonials.json) ===== -->
+  <section class="section section--offwhite" id="testimonials">
+    <p class="eyebrow text-center">Kind words</p>
+    <div data-render="testimonials"><p class="loading-note text-center">Loading&hellip;</p></div>
+  </section>
+
+  <!-- ===== CTA BAND ===== -->
+  <section class="cta-band">
+    <div class="row align-items-end g-4">
+      <div class="col-lg-8 reveal">
+        <p class="eyebrow">Start a project</p>
+        <h2 class="display display--lg">Let&rsquo;s design your space.</h2>
+        <p>Tell us about your space &mdash; it takes about two minutes.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end reveal" data-delay="1">
+        <a class="btn-etara btn-etara--light" href="contact.html">Start a project <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer is injected by assets/js/components.js -->
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/components.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/slideshow.js" defer></script>
+  <script src="assets/js/accordion.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/hscroll.js" defer></script>
+  <script src="assets/js/stepper.js" defer></script>
+  <script src="assets/js/hotspots.js" defer></script>
+  <script src="assets/js/slider.js" defer></script>
+  <script src="assets/js/tabs.js" defer></script>
+  <script src="assets/js/testimonials.js" defer></script>
+  <script src="assets/js/services-page.js" defer></script>
+  <script src="assets/js/project-page.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
+</body>
+</html>

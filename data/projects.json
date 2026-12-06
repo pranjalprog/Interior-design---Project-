@@ -1,0 +1,82 @@
+[
+  {
+    "id": "siddham",
+    "name": "Siddham",
+    "type": "G+1 Residence",
+    "location": "Bhilwara, Rajasthan",
+    "year": "2025",
+    "area": "To be added",
+    "image": "assets/images/proj-1.jpg",
+    "summary": "Homes planned from the layout up, from facade to interiors."
+  },
+  {
+    "id": "project-2",
+    "name": "[ PROJECT NAME ]",
+    "type": "Living space",
+    "location": "Location to be added",
+    "year": "To be added",
+    "area": "To be added",
+    "image": "assets/images/proj-2.jpg",
+    "summary": "Dummy project. Replace with a real project from the client."
+  },
+  {
+    "id": "project-3",
+    "name": "[ PROJECT NAME ]",
+    "type": "Bedroom",
+    "location": "Location to be added",
+    "year": "To be added",
+    "area": "To be added",
+    "image": "assets/images/proj-3.jpg",
+    "summary": "Dummy project. Replace with a real project from the client."
+  },
+  {
+    "id": "project-4",
+    "name": "[ PROJECT NAME ]",
+    "type": "Kitchen and dining",
+    "location": "Location to be added",
+    "year": "To be added",
+    "area": "To be added",
+    "image": "assets/images/proj-4.jpg",
+    "summary": "Dummy project. Replace with a real project from the client."
+  },
+  {
+    "id": "project-5",
+    "name": "[ PROJECT NAME ]",
+    "type": "Walk-in wardrobe",
+    "location": "Location to be added",
+    "year": "To be added",
+    "area": "To be added",
+    "image": "assets/images/proj-5.jpg",
+    "summary": "Dummy project. Replace with a real project from the client."
+  },
+  {
+    "id": "project-6",
+    "name": "[ PROJECT NAME ]",
+    "type": "Media room",
+    "location": "Location to be added",
+    "year": "To be added",
+    "area": "To be added",
+    "image": "assets/images/proj-6.jpg",
+    "summary": "Dummy project. Replace with a real project from the client."
+  },
+  {
+    "id": "project-7",
+    "name": "[ PROJECT NAME ]",
+    "type": "Master suite",
+    "location": "Location to be added",
+    "year": "To be added",
+    "area": "To be added",
+    "image": "assets/images/proj-7.jpg",
+    "summary": "Dummy project. Replace with a real project from the client."
+  },
+  {
+    "id": "project-8",
+    "name": "[ PROJECT NAME ]",
+    "type": "Entrance and foyer",
+    "location": "Location to be added",
+    "year": "To be added",
+    "area": "To be added",
+    "image": "assets/images/proj-8.jpg",
+    "summary": "Dummy project. Replace with a real project from the client."
+  }
+]

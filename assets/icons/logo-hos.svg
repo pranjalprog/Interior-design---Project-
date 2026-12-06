@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44" fill="none" role="img" aria-label="House of Stones">
+  <!-- roof -->
+  <path d="M4 18 24 3l20 15" stroke="#E9E4DA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- stone blocks (3 courses, offset joints) -->
+  <g stroke="#C9A05A" stroke-width="1.6" stroke-linecap="square">
+    <path d="M12 23h24"/>
+    <path d="M12 31h24"/>
+    <path d="M12 39h24"/>
+    <path d="M12 23v16M36 23v16"/>
+    <path d="M24 23v8"/>
+    <path d="M18 31v8M30 31v8"/>
+  </g>
+</svg>

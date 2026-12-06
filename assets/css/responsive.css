@@ -1,0 +1,90 @@
+/* ==========================================================================
+   responsive.css
+   Breakpoints (Bootstrap-aligned):
+     <= 1199px  laptop / small desktop
+     <= 991px   tablet
+     <= 767px   mobile  (layouts are re-arranged here, not just shrunk)
+   Desktop is the primary design, so these are overrides only.
+   ========================================================================== */
+
+/* ---------- Laptop ---------- */
+@media (max-width: 1199.98px) {
+  .pgrid, .pgrid--four { grid-template-columns: repeat(3, 1fr); }
+  .pgrid .pcard:nth-child(4n+2), .pgrid .pcard:nth-child(4n+4) { margin-top: 0; }
+  .pgrid .pcard:nth-child(3n+2) { margin-top: 2.5rem; }
+  .hero__inner { grid-template-columns: 1fr; gap: 1.6rem; }
+  .hero__side p, .hero__ctas { text-align: left; justify-content: flex-start; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991.98px) {
+  .dtr__sticky { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; gap: 1rem; }
+  .dtr__steps { display: flex; gap: .4rem 1.4rem; margin-top: 1rem; border-left: 0; flex-wrap: wrap; }
+  .dtr__step { padding: .2rem 0; }
+  .dtr__step small { display: none; }
+  .dtr__step.is-active::before { display: none; }
+  .dtr__step b { font-size: 1.3rem; }
+  .dtr__stage { height: 100%; min-height: 20rem; }
+  .dtr__caption { display: none; }
+  .room { grid-template-columns: 1fr; }
+  .details { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+  .story { grid-template-columns: 1fr; }
+  .story__media { min-height: 24rem; }
+  .svc-row { grid-template-columns: 1fr; }
+  .svc-row:nth-child(even) .svc-row__media { order: 0; }
+  .step-panel.is-active { grid-template-columns: 1fr; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767.98px) {
+  body { font-size: .92rem; }
+
+  /* Entry split: stack the two halves vertically */
+  .split { flex-direction: column; height: auto; min-height: 100vh; }
+  .split__half { min-height: 50vh; flex: none; }
+  .split__half:hover { flex-grow: 0; }
+  .split__badge { top: 1rem; font-size: .5rem; }
+  .split__logo { margin-bottom: 1rem; }
+  .split__half--studio { padding-top: 4.5rem; }
+
+  /* Hero: smaller type, buttons full width */
+  .hero { height: 92vh; }
+  .hero__ctas .btn-etara { flex: 1 1 100%; justify-content: space-between; }
+
+  /* Services accordion becomes a vertical stack; active card grows taller */
+  .acc { flex-direction: column; height: auto; gap: .6rem; }
+  .acc__item { flex: none; height: 5.2rem; transition: height .7s var(--ease); }
+  .acc__item.is-active { height: 22rem; }
+  .acc__item:not(.is-active) .acc__body { left: 1.4rem; right: 1.4rem; bottom: 1.5rem; }
+  .acc__item:not(.is-active) .acc__title { white-space: nowrap; font-size: 1.4rem; }
+  .acc__item .acc__title { font-size: 1.4rem; }
+  .acc__item.is-active .acc__title { font-size: 1.9rem; }
+
+  /* Gallery cards slightly narrower so the next card peeks in */
+  .pcard { flex-basis: 70vw; }
+  .pgrid { grid-template-columns: repeat(2, 1fr); gap: 1.6rem .9rem; }
+  .pgrid .pcard:nth-child(n) { margin-top: 0; }
+  .pgrid .pcard:nth-child(even) { margin-top: 1.6rem; }
+
+  /* Drawing to reality: shorter scroll distance on phones */
+  .dtr { height: 260vh; }
+
+  /* Trio becomes a horizontal snap scroller (no tiny three-column images) */
+  .trio { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .9rem; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); scrollbar-width: none; }
+  .trio::-webkit-scrollbar { display: none; }
+  .trio figure { flex: 0 0 72vw; scroll-snap-align: start; }
+  .trio figure:nth-child(2) { margin-top: 0; }
+
+  .details__cards { grid-template-columns: repeat(3, 70vw); overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(var(--gutter) * -1); scrollbar-width: none; }
+  .details__cards figure { scroll-snap-align: start; }
+  .details__cards figure:nth-child(2) { margin-top: 0; }
+
+  .room__stage { max-width: 100%; }
+  .hotspot__label { font-size: .5rem; }
+  .meta-grid { grid-template-columns: repeat(2, 1fr); }
+  .pgrid--four { grid-template-columns: repeat(2, 1fr); }
+  .story__title { font-size: 2rem; }
+  .site-footer .bottom a { margin-left: 0; margin-right: 1.2rem; }
+  .gallery-nav { display: none; }   /* swipe on touch instead */
+}
