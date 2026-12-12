@@ -152,6 +152,13 @@ body.has-hero .site-header:not(.is-scrolled) .btn-etara--cta:hover { background:
 .site-footer .contact-line li { display: flex; align-items: baseline; gap: .7rem; }
 .site-footer .contact-line li > i { color: var(--gold); opacity: .85; font-size: .85rem; transform: translateY(1px); }
 .site-footer .contact-line span.ph { font-family: var(--font-mono); font-size: .7rem; color: rgba(255,255,255,.45); }
+.site-footer .ci { position: relative; display: inline-flex; align-items: center; gap: .7rem; color: inherit; transition: color .3s, transform .4s var(--ease); }
+.site-footer .ci > i { display: grid; place-items: center; width: 2rem; height: 2rem; margin: -.4rem 0; border: 1px solid rgba(201,162,75,.35); border-radius: 50%; color: var(--gold); font-size: .85rem; transition: background .35s, color .35s, transform .5s var(--ease), border-color .35s; }
+.site-footer a.ci:hover, .site-footer a.ci:focus-visible { color: #fff; transform: translateX(4px); }
+.site-footer a.ci:hover > i, .site-footer a.ci:focus-visible > i { background: var(--gold); color: var(--charcoal); border-color: var(--gold); transform: rotate(-8deg) scale(1.12); }
+.site-footer .ci::after { content: attr(data-tip); position: absolute; left: 2.7rem; top: -1.55rem; white-space: nowrap; padding: .25rem .55rem; background: var(--gold); color: var(--charcoal); font-family: var(--font-mono); font-size: .52rem; letter-spacing: .14em; text-transform: uppercase; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .3s, transform .35s var(--ease); }
+.site-footer a.ci:hover::after, .site-footer a.ci:focus-visible::after, .site-footer .ci.is-off:hover::after { opacity: 1; transform: none; }
+.site-footer .ci.is-off { cursor: default; }
 .site-footer .bottom { margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.12);
   display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: .72rem; color: rgba(255,255,255,.45); }
 .site-footer .bottom a { margin-left: 1.2rem; }

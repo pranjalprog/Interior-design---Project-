@@ -62,7 +62,22 @@
       var digits = String(v || "").replace(/\D/g, "");
       return digits.length >= 10 ? '<a href="https://wa.me/' + digits + '" target="_blank" rel="noopener">' + EtaraData.esc(v) + '</a>' : '<span class="ph">[ to be added ]</span>';
     };
-    var ph = function (v) { return v === "To be added" ? '<span class="ph">[ to be added ]</span>' : EtaraData.esc(v); };
+    var isSet = function (v) { return v && v !== "To be added"; };
+    var digitsOf = function (v) { return String(v || "").replace(/\D/g, ""); };
+    /* one contact row: icon + value become ONE link (hover animates, click opens) once real data exists */
+    var row = function (icon, value, href, tip, external) {
+      var inner = '<i class="bi bi-' + icon + '"></i><span class="ci__val">' + value + '</span>';
+      if (!href) { return '<li><span class="ci is-off" data-tip="Coming soon">' + inner + '</span></li>'; }
+      return '<li><a class="ci" data-tip="' + tip + '" href="' + href + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a></li>';
+    };
+    var phVal = '<span class="ph">[ to be added ]</span>';
+    var phoneRow = row("telephone", isSet(site.phone) ? EtaraData.esc(site.phone) : phVal, isSet(site.phone) && digitsOf(site.phone).length >= 8 ? "tel:" + String(site.phone).replace(/[^\d+]/g, "") : "", "Call us ↗");
+    var mailRow = row("envelope", isSet(site.email) ? EtaraData.esc(site.email) : phVal, isSet(site.email) ? "mailto:" + EtaraData.esc(site.email) : "", "Send an email ↗");
+    var waRow = row("whatsapp", digitsOf(site.whatsapp).length >= 10 ? EtaraData.esc(site.whatsapp) : phVal, digitsOf(site.whatsapp).length >= 10 ? "https://wa.me/" + digitsOf(site.whatsapp) : "", "Chat on WhatsApp ↗", true);
+    /* location opens Google Maps (uses the address if set, otherwise Studio Etara + city) */
+    var q = encodeURIComponent((isSet(site.address) ? site.address + " " : "Studio Etara ") + site.city);
+    var mapRow = row("geo-alt", (isSet(site.address) ? EtaraData.esc(site.address) : phVal) + ' · ' + EtaraData.esc(site.city), "https://www.google.com/maps/search/?api=1&query=" + q, "Open in Google Maps ↗", true);
+    var igRow = row("instagram", EtaraData.esc(site.instagram), EtaraData.esc(site.instagramUrl), "Open Instagram ↗", true);
     return '' +
     '<footer class="site-footer">' +
       '<div class="row g-5">' +
@@ -77,11 +92,7 @@
           '<li><a href="process.html">Drawing to reality</a></li><li><a href="about.html">About</a></li>' +
           '<li><a href="contact.html">Contact</a></li></ul></div>' +
         '<div class="col-6 col-lg-4 contact-line"><h6>Contact</h6><ul>' +
-          '<li><i class="bi bi-telephone"></i>' + ph(site.phone) + '</li>' +
-          '<li><i class="bi bi-envelope"></i>' + ph(site.email) + '</li>' +
-          '<li><i class="bi bi-whatsapp"></i>' + waLink(site.whatsapp) + '</li>' +
-          '<li><i class="bi bi-geo-alt"></i>' + ph(site.address) + ' · ' + EtaraData.esc(site.city) + '</li>' +
-          '<li><i class="bi bi-instagram"></i><a href="' + EtaraData.esc(site.instagramUrl) + '" target="_blank" rel="noopener">' + EtaraData.esc(site.instagram) + '</a></li></ul></div>' +
+          phoneRow + mailRow + waRow + mapRow + igRow + '</ul></div>' +
       '</div>' +
       '<div class="bottom"><span>© ' + new Date().getFullYear() + ' Studio Etara</span>' +
         '<span>Also: <a href="#" data-hos-link>House of Stones — stone &amp; materials ↗</a></span></div>' +

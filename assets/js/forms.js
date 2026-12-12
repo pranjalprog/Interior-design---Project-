@@ -1,8 +1,7 @@
 /* ==========================================================================
    forms.js
    "Start a project" form: front-end validation + success message.
-   Nothing is sent to a real server; EtaraAPI.submitInquiry() is a mock that
-   will be replaced by a Flask endpoint later.
+   Sending is done by EtaraAPI.submitInquiry() in api.js (EmailJS, no backend).
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", function () {
   var form = document.getElementById("inquiryForm");
@@ -56,12 +55,15 @@ document.addEventListener("DOMContentLoaded", function () {
       city: form.elements.city.value.trim(), projectType: form.elements.projectType.value,
       includeMaterials: form.elements.materials.checked, message: form.elements.message.value.trim()
     };
+    var eb = document.getElementById("formError"); if (eb) { eb.hidden = true; }
     submitBtn.disabled = true; submitBtn.firstChild.textContent = "Sending… ";
     EtaraAPI.submitInquiry(payload).then(function () {
       form.style.display = "none";
       success.classList.add("is-shown");
       success.scrollIntoView({ behavior: "smooth", block: "center" });
-    }).catch(function () {
+    }).catch(function (err) {
+      var box = document.getElementById("formError");
+      if (box) { box.textContent = err.message; box.hidden = false; }
       submitBtn.disabled = false; submitBtn.firstChild.textContent = "Try again ";
     });
   });

@@ -14,7 +14,25 @@ window.ETARA_CONFIG = {
   // Seconds between slides for the hero / entry slideshows
   slideInterval: 5500,
 
-  apiBaseUrl: "/api"
+  apiBaseUrl: "/api",
+
+  // ---- Confirmation email to the VISITOR (EmailJS, no backend) ----
+  // When someone fills the form, EmailJS mails the details to the email address THEY typed.
+  // Setup (free account at https://www.emailjs.com):
+  //  1) Email Services -> Add service (Gmail etc.)  -> copy the Service ID
+  //  2) Email Templates -> Create template. In the template set:
+  //       To Email : {{to_email}}
+  //       Subject  : Your enquiry with {{studio_name}} has been received
+  //       Body     : Hi {{to_name}}, ... {{summary}} ... (see README-EMAIL.txt for a ready template)
+  //     -> copy the Template ID
+  //  3) Account -> General -> copy the Public Key
+  // Paste the three values below.
+  emailjs: {
+    publicKey: "Xp0F_U7OAqmCHvfJN",
+    serviceId: "service_89187xp",
+    templateId: "template_05jeshd"
+  },
+  studioName: "Studio Etara"
 };
 
 /* Point every element marked data-hos-link to the configured URL */

@@ -1,36 +1,61 @@
+/* ==========================================================================
+   api.js
+   Sends the "your brief has been placed" confirmation to the email address the
+   VISITOR typed in the form, using EmailJS (https://www.emailjs.com). No backend.
+   Keys live in config.js (ETARA_CONFIG.emailjs).
+   ========================================================================== */
 window.EtaraAPI = (function () {
-  function base() {
-    return (window.ETARA_CONFIG && window.ETARA_CONFIG.apiBaseUrl) || "/api";
+  var cfg = function () { return window.ETARA_CONFIG || {}; };
+
+  function pretty(p) {
+    var rows = [
+      ["Project type", p.projectType], ["Space", p.space], ["City", p.city], ["Size", p.size],
+      ["Budget", p.budget], ["Timeline", p.timeline],
+      ["Materials & furnishings", p.includeMaterials ? "Yes" : "No"], ["Notes", p.message]
+    ];
+    return rows.filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
   }
 
   function submitInquiry(payload) {
+    /* hidden honeypot field: bots fill it, people do not. Pretend success, send nothing. */
+    if (payload.website) { return Promise.resolve({ ok: true }); }
+
+    var k = cfg().emailjs || {};
+    if (!k.publicKey || !k.serviceId || !k.templateId) {
+      return Promise.reject(new Error("Email is not set up yet. Add the EmailJS keys in assets/js/config.js."));
+    }
+
+    var body = {
+      service_id: k.serviceId,
+      template_id: k.templateId,
+      user_id: k.publicKey,
+      template_params: {
+        to_email: payload.email,          /* the visitor's own address: set "To Email" = {{to_email}} in the template */
+        to_name: payload.name,
+        reply_to: payload.email,
+        phone: payload.phone,
+        summary: pretty(payload),
+        studio_name: cfg().studioName || "Studio Etara"
+      }
+    };
+
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 30000);
-    return fetch(base() + "/inquiries", {
+    return fetch("https://api.emailjs.com/api/v1.0/email/send", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(body),
       signal: ctrl.signal
     }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (body) {
-        if (!res.ok || !body.ok) {
-          var err = new Error(body.error || "Something went wrong. Please try again.");
-          err.fields = body.fields || null;
-          throw err;
-        }
-        return body;
+      return res.text().then(function (txt) {
+        if (!res.ok) { throw new Error(txt && txt.length < 160 ? txt : "Something went wrong. Please try again."); }
+        return { ok: true, confirmation: true };
       });
     }).catch(function (err) {
       if (err.name === "AbortError") { throw new Error("The request timed out. Please try again."); }
-      if (err instanceof TypeError) { throw new Error("Could not reach the server. Please check your connection and try again."); }
+      if (err instanceof TypeError) { throw new Error("Could not reach the email service. Please check your connection."); }
       throw err;
-    }).then(function (body) {
-      clearTimeout(timer);
-      return body;
-    }, function (err) {
-      clearTimeout(timer);
-      throw err;
-    });
+    }).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
   }
 
   return { submitInquiry: submitInquiry };
