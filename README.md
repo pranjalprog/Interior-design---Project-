@@ -6,6 +6,9 @@
 3. Right-click `index.html` -> "Open with Live Server".
    (Do not double-click the HTML files: the site loads data/*.json with fetch(), which needs a server.)
 
+## Contact form emails
+The form needs the Flask backend in `backend/` (see backend/README.md). Run `python backend/app.py` and open http://127.0.0.1:5000.
+
 ## Pages
 | File | What it is |
 |---|---|
@@ -22,7 +25,7 @@
 ## Folders
 - assets/css: base.css (tokens, typography, buttons), components.css (shared pieces), pages.css (page-specific), responsive.css (breakpoints)
 - assets/js: one file per feature (see the comment at the top of each file)
-- assets/images: PLACEHOLDER SVGs only. Replace with client photos (see ASSET_REPLACEMENT_LIST.md)
+- assets/images: stills taken from the client videos (same file names as before). Replace with final client photos any time (see ASSET_REPLACEMENT_LIST.md)
 - data: dummy JSON (projects, services, rooms, testimonials, site)
 
 ## Latest changes
@@ -43,3 +46,4 @@
 
 ## Deploy
 Netlify or Vercel: drag the folder in, no build step needed.
+- assets/js/media.js: plays a video only while it is on screen and is the active slide, pauses it otherwise, and shows the poster when the visitor prefers reduced motion or Save-Data is on

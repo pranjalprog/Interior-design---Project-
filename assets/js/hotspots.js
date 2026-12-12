@@ -22,11 +22,12 @@ document.addEventListener("DOMContentLoaded", function () {
         '<div class="room__tabs" role="tablist"></div>' +
         '<div class="room__info" aria-live="polite"></div>' +
       '</div>' +
-      '<div class="room__stage"><img src="" alt="" class="room__img"><div class="room__dots"></div></div>';
+      '<div class="room__stage"><img src="" alt="" class="room__img"><video class="room__video" autoplay muted loop playsinline preload="auto" hidden></video><div class="room__dots"></div></div>';
 
     var tabsBox = root.querySelector(".room__tabs");
     var info = root.querySelector(".room__info");
     var img = root.querySelector(".room__img");
+    var vid = root.querySelector(".room__video");
     var dots = root.querySelector(".room__dots");
 
     function render() {
@@ -37,6 +38,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
       /* photo + dots */
       img.src = room.image; img.alt = room.tab + "";
+      if (room.video) {
+        vid.poster = room.image;
+        if (vid.getAttribute("src") !== room.video) { vid.src = room.video; }
+        vid.hidden = false; vid.play().catch(function () {});
+      } else { vid.hidden = true; vid.removeAttribute("src"); }
       dots.innerHTML = room.hotspots.map(function (h) {
         return '<button type="button" class="hotspot' + (h.id === selected ? " is-active" : "") + (h.x > 62 ? " flip" : "") +
           '" style="left:' + h.x + "%;top:" + h.y + '%" data-hot="' + h.id + '" aria-label="' + esc(h.label) + '">' +

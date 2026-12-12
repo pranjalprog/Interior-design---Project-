@@ -11,9 +11,16 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!track && !grid) { return; }
 
   /* One project card -> HTML string */
-  function card(p, noReveal) {
+  function media(p, withVideo) {
+    if (withVideo && p.video) {
+      return '<video class="ph-img" src="' + p.video + '" poster="' + (p.poster || p.image) + '" muted loop playsinline preload="none" aria-label="' + EtaraData.esc(p.name) + '"></video>';
+    }
+    return '<img class="ph-img" src="' + p.image + '" alt="' + EtaraData.esc(p.name) + '" loading="lazy" draggable="false">';
+  }
+
+  function card(p, noReveal, withVideo) {
     return '<a class="pcard' + (noReveal ? '' : ' reveal') + '" href="project.html?id=' + p.id + '">' +
-      '<div class="frame"><img class="ph-img" src="' + p.image + '" alt="' + EtaraData.esc(p.name) + '" loading="lazy" draggable="false">' +
+      '<div class="frame">' + media(p, withVideo) +
       '<img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>' +
       '<h3 class="pcard__name">' + EtaraData.esc(p.name) + '</h3>' +
       '<p class="pcard__meta">' + EtaraData.esc(p.type) + ' · ' + EtaraData.esc(p.location) + '</p></a>';
@@ -22,11 +29,11 @@ document.addEventListener("DOMContentLoaded", function () {
   EtaraData.get("projects").then(function (projects) {
     if (track) {
       /* home: cards live inside the pinned scroller (hscroll.js) so they skip the fade-in reveal */
-      track.innerHTML = projects.map(function (p) { return card(p, true); }).join("");
+      track.innerHTML = projects.map(function (p) { return card(p, true, false); }).join("");
       initTrack(track);
       document.dispatchEvent(new Event("etara:projects-ready"));
     }
-    if (grid) { grid.innerHTML = projects.map(card).join(""); }
+    if (grid) { grid.innerHTML = projects.map(function (p) { return card(p, false, true); }).join(""); }
     if (window.etaraObserveReveal) { etaraObserveReveal(); }
   }).catch(function (err) { EtaraData.showError(track || grid, err); });
 

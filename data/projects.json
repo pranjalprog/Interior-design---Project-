@@ -7,7 +7,9 @@
     "year": "2025",
     "area": "To be added",
     "image": "assets/images/proj-1.jpg",
-    "summary": "Homes planned from the layout up, from facade to interiors."
+    "summary": "Homes planned from the layout up, from facade to interiors.",
+    "video": "assets/videos/exterior-corridor.mp4",
+    "poster": "assets/images/p-exterior-corridor.jpg"
   },
   {
     "id": "project-2",
@@ -17,7 +19,9 @@
     "year": "To be added",
     "area": "To be added",
     "image": "assets/images/proj-2.jpg",
-    "summary": "Dummy project. Replace with a real project from the client."
+    "summary": "Dummy project. Replace with a real project from the client.",
+    "video": "assets/videos/hero-lamp.mp4",
+    "poster": "assets/images/p-hero-lamp.jpg"
   },
   {
     "id": "project-3",
@@ -27,7 +31,9 @@
     "year": "To be added",
     "area": "To be added",
     "image": "assets/images/proj-3.jpg",
-    "summary": "Dummy project. Replace with a real project from the client."
+    "summary": "Dummy project. Replace with a real project from the client.",
+    "video": "assets/videos/split-bedroom-panels.mp4",
+    "poster": "assets/images/p-split-bedroom-panels.jpg"
   },
   {
     "id": "project-4",
@@ -37,7 +43,9 @@
     "year": "To be added",
     "area": "To be added",
     "image": "assets/images/proj-4.jpg",
-    "summary": "Dummy project. Replace with a real project from the client."
+    "summary": "Dummy project. Replace with a real project from the client.",
+    "video": "assets/videos/split-dining-kitchen.mp4",
+    "poster": "assets/images/p-split-dining-kitchen.jpg"
   },
   {
     "id": "project-5",
@@ -47,7 +55,9 @@
     "year": "To be added",
     "area": "To be added",
     "image": "assets/images/proj-5.jpg",
-    "summary": "Dummy project. Replace with a real project from the client."
+    "summary": "Dummy project. Replace with a real project from the client.",
+    "video": "assets/videos/split-wardrobe-curtain.mp4",
+    "poster": "assets/images/p-split-wardrobe-curtain.jpg"
   },
   {
     "id": "project-6",
@@ -57,7 +67,9 @@
     "year": "To be added",
     "area": "To be added",
     "image": "assets/images/proj-6.jpg",
-    "summary": "Dummy project. Replace with a real project from the client."
+    "summary": "Dummy project. Replace with a real project from the client.",
+    "video": "assets/videos/dream-home.mp4",
+    "poster": "assets/images/p-dream-home.jpg"
   },
   {
     "id": "project-7",
@@ -67,7 +79,9 @@
     "year": "To be added",
     "area": "To be added",
     "image": "assets/images/proj-7.jpg",
-    "summary": "Dummy project. Replace with a real project from the client."
+    "summary": "Dummy project. Replace with a real project from the client.",
+    "video": "assets/videos/sub-minimal.mp4",
+    "poster": "assets/images/p-sub-minimal.jpg"
   },
   {
     "id": "project-8",
@@ -77,6 +91,8 @@
     "year": "To be added",
     "area": "To be added",
     "image": "assets/images/proj-8.jpg",
-    "summary": "Dummy project. Replace with a real project from the client."
+    "summary": "Dummy project. Replace with a real project from the client.",
+    "video": "assets/videos/sub-timeless.mp4",
+    "poster": "assets/images/p-sub-timeless.jpg"
   }
 ]

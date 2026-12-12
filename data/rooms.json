@@ -65,12 +65,13 @@
         "finish": "To be confirmed",
         "stoneLink": true
       }
-    ]
+    ],
+    "video": "assets/videos/room-niche.mp4"
   },
   {
     "id": "media-wall",
     "tab": "Media wall",
-    "image": "assets/images/room-media.svg",
+    "image": "assets/images/room-media.jpg",
     "hotspots": [
       {
         "id": "panel",

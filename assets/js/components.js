@@ -10,6 +10,7 @@
   /* ---- Header ---- */
   function headerHTML() {
     return '' +
+    '<a class="skip-link" href="#main">Skip to content</a>' +
     '<header class="site-header" id="siteHeader">' +
       '<span class="site-header__progress" aria-hidden="true"></span>' +
       '<nav class="navbar navbar-expand-lg" aria-label="Main navigation">' +

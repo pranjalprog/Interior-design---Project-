@@ -145,8 +145,8 @@ a { color: inherit; text-decoration: none; }
 .ratio-169 { aspect-ratio: 16 / 9; }
 .ratio-43 { aspect-ratio: 4 / 3; }
 .frame { position: relative; overflow: hidden; background: var(--sand); }
-.frame img { transition: transform 1.2s var(--ease); }
-.frame:hover img { transform: scale(1.04); }   /* slow zoom on hover */
+.frame img, .frame video { transition: transform 1.2s var(--ease); }
+.frame:hover img, .frame:hover video { transform: scale(1.04); }   /* slow zoom on hover */
 
 /* Small watermark logo placed on top of project photographs */
 .watermark {

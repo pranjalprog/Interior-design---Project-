@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project | Studio Etara</title>
   <meta name="description" content="A Studio Etara project story: the process versus the product.">
+  <meta name="theme-color" content="#8a4a3a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Studio Etara">
+  <meta property="og:title" content="Project | Studio Etara">
+  <meta property="og:description" content="A Studio Etara project story: the process versus the product.">
+  <meta property="og:image" content="assets/images/hero-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
 
   <!-- Google Fonts: Cormorant Garamond (headings), Inter (body), Space Mono (labels), Syne (House of Stones) -->
@@ -26,7 +33,7 @@
   <!-- Header is injected by assets/js/components.js -->
   <div id="site-header"></div>
 
-  <main data-project-page>
+  <main id="main" data-project-page>
   <section class="story">
     <div class="story__media">
       <img data-field-image src="assets/images/process-site.jpg" alt="Project">
@@ -51,8 +58,8 @@
   <section class="section">
     <p class="eyebrow">The process vs. the project</p>
     <div class="ba" style="max-width:56rem">
-      <img src="assets/images/project-final.jpg" alt="Finished room" loading="lazy">
-      <img class="ba__top" src="assets/images/process-site.jpg" alt="Room under construction" loading="lazy">
+      <img src="assets/images/project-final.jpg" alt="Finished room" loading="lazy" decoding="async">
+      <img class="ba__top" src="assets/images/process-site.jpg" alt="Room under construction" loading="lazy" decoding="async">
       <span class="ba__tag ba__tag--l">The process</span><span class="ba__tag ba__tag--r">The project</span>
       <div class="ba__handle"></div>
       <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the process and the finished project">
@@ -124,5 +131,7 @@
   <script src="assets/js/services-page.js" defer></script>
   <script src="assets/js/project-page.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/project-modal.js" defer></script>
+  <script src="assets/js/media.js" defer></script>
 </body>
 </html>

@@ -32,6 +32,9 @@ Most placeholders were replaced with stills/clips cut from a 736x480 screen reco
 - proj-5..8 reuse photos from other sections (dummy projects).
 
 ## Update 2: entry page
-- Entry slides: Studio half = studio-a, studio-niche, svc-interior, studio-wall; Stone half = stone-a, split-stone-1, stone-b, stone-slab (assets/videos + assets/images). Add or remove <video data-slide> / <img data-slide> lines in index.html to change them.
+- Entry slides: Studio half = living-lamp, bedroom-panels, calm-design; Stone half = stone-a, split-stone-1, stone-b, stone-slab (assets/videos + assets/images). Add or remove <video data-slide> / <img data-slide> lines in index.html to change them.
 - Slide speed: data-interval (ms) on each .split__bg in index.html. Slide direction: data-effect="slide-x" or "slide-y".
 - Replace the clips with your original videos (same names, ~1080p, no sound, 4-8s loops) for full quality.
+
+- Client videos added: living-lamp, bedroom-panels, calm-design (entry Studio half); wardrobe-curtain, exterior-night (home hero slides 2 and 3); process-partition (Designed in the studio reel, slide 1); room-niche (Explore a room, Niche wall tab; set in data/rooms.json "video").
+- More client videos: reel (home, Designed in the studio) = process-partition, site-pe-chalte, process-vs-product, hand-tools-plan, site-diwali, site-craftsmanship, studio-team; home hero slide 4 = dream-home; entry Studio half also = bedroom-arch, dining-kitchen, exterior-corridor.

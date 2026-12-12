@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Studio Etara</title>
   <meta name="description" content="Studio Etara is an architecture and interior design studio in Bhilwara, Rajasthan.">
+  <meta name="theme-color" content="#8a4a3a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Studio Etara">
+  <meta property="og:title" content="About | Studio Etara">
+  <meta property="og:description" content="Studio Etara is an architecture and interior design studio in Bhilwara, Rajasthan.">
+  <meta property="og:image" content="assets/images/hero-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
 
   <!-- Google Fonts: Cormorant Garamond (headings), Inter (body), Space Mono (labels), Syne (House of Stones) -->
@@ -26,7 +33,7 @@
   <!-- Header is injected by assets/js/components.js -->
   <div id="site-header"></div>
 
-  <main>
+  <main id="main">
   <header class="page-header">
     <p class="crumbs"><a href="home.html">Home</a> / About</p>
     <h1 class="display display--xl">The art of <em>subtle living.</em></h1>
@@ -40,7 +47,7 @@
         <h2 class="display display--md">Designed in the studio. <br><em>Built on site.</em></h2>
         <p class="lead-copy mt-4" style="font-size:.82rem">The art of subtle living. Every Studio Etara space is designed around what the client truly wants &mdash; then seen through, stage by stage, until it&rsquo;s ready to live in.</p>
         <div class="team-ph">
-          <img class="ph-img" src="assets/images/team.svg" alt="Studio team" loading="lazy">
+          <img class="ph-img" src="assets/images/team.jpg" alt="Studio team" loading="lazy" decoding="async">
           <span class="tag">The studio team &middot; photograph to be added</span>
         </div>
       </div>
@@ -48,16 +55,16 @@
         <p class="quote-serif">&ldquo;bas 5 minute mein wapis aaya&rdquo;</p>
         <p class="micro">The final photos never show the site-day moments &mdash; Studio Etara, &ldquo;Just another day on site&rdquo;</p>
         <div class="reel" data-slideshow data-interval="2600">
-          <img data-slide src="assets/images/site-1.jpg" alt="Site photo" loading="lazy">
-          <img data-slide src="assets/images/site-2.jpg" alt="Site photo" loading="lazy">
-          <img data-slide src="assets/images/site-3.jpg" alt="Site photo" loading="lazy">
-          <img data-slide src="assets/images/site-4.jpg" alt="Site photo" loading="lazy">
+          <img data-slide src="assets/images/site-1.jpg" alt="Site photo" loading="lazy" decoding="async">
+          <img data-slide src="assets/images/site-2.jpg" alt="Site photo" loading="lazy" decoding="async">
+          <img data-slide src="assets/images/site-3.jpg" alt="Site photo" loading="lazy" decoding="async">
+          <img data-slide src="assets/images/site-4.jpg" alt="Site photo" loading="lazy" decoding="async">
           <div class="reel__cap">From foundation to finish &mdash; every layer holds a story.</div>
         </div>
         <p class="micro mt-4">The process vs. the project &mdash; drag to compare</p>
         <div class="ba">
-          <img src="assets/images/project-final.jpg" alt="Finished room" loading="lazy">
-          <img class="ba__top" src="assets/images/process-site.jpg" alt="Room under construction" loading="lazy">
+          <img src="assets/images/project-final.jpg" alt="Finished room" loading="lazy" decoding="async">
+          <img class="ba__top" src="assets/images/process-site.jpg" alt="Room under construction" loading="lazy" decoding="async">
           <span class="ba__tag ba__tag--l">The process</span><span class="ba__tag ba__tag--r">The project</span>
           <div class="ba__handle"></div>
           <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the process and the finished project">
@@ -69,11 +76,11 @@
     <p class="eyebrow">The studio</p>
     <h2 class="display display--md mb-5">The people <em>behind the work.</em></h2>
     <div class="row g-4">
-      <div class="col-6 col-md-4"><figure class="member reveal" data-delay="1"><div class="frame"><img class="ph-img" src="assets/images/member-1.svg" alt="Team member" loading="lazy"></div>
+      <div class="col-6 col-md-4"><figure class="member reveal" data-delay="1"><div class="frame"><img class="ph-img" src="assets/images/member-1.jpg" alt="Team member" loading="lazy" decoding="async"></div>
         <b>[ Name ]</b><span>Role &middot; to be added</span></figure></div>
-      <div class="col-6 col-md-4"><figure class="member reveal" data-delay="2"><div class="frame"><img class="ph-img" src="assets/images/member-2.svg" alt="Team member" loading="lazy"></div>
+      <div class="col-6 col-md-4"><figure class="member reveal" data-delay="2"><div class="frame"><img class="ph-img" src="assets/images/member-2.jpg" alt="Team member" loading="lazy" decoding="async"></div>
         <b>[ Name ]</b><span>Role &middot; to be added</span></figure></div>
-      <div class="col-6 col-md-4"><figure class="member reveal" data-delay="3"><div class="frame"><img class="ph-img" src="assets/images/member-3.svg" alt="Team member" loading="lazy"></div>
+      <div class="col-6 col-md-4"><figure class="member reveal" data-delay="3"><div class="frame"><img class="ph-img" src="assets/images/member-3.jpg" alt="Team member" loading="lazy" decoding="async"></div>
         <b>[ Name ]</b><span>Role &middot; to be added</span></figure></div>
     </div>
     <p class="placeholder-note">Team photographs, names and roles to be added by the client.</p>
@@ -119,5 +126,7 @@
   <script src="assets/js/services-page.js" defer></script>
   <script src="assets/js/project-page.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/project-modal.js" defer></script>
+  <script src="assets/js/media.js" defer></script>
 </body>
 </html>

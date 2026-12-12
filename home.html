@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Studio Etara | Architecture & Interior Design, Bhilwara</title>
   <meta name="description" content="Studio Etara designs homes and interiors in Bhilwara, Rajasthan, from first plan to final detail.">
+  <meta name="theme-color" content="#8a4a3a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Studio Etara">
+  <meta property="og:title" content="Studio Etara | Architecture & Interior Design, Bhilwara">
+  <meta property="og:description" content="Studio Etara designs homes and interiors in Bhilwara, Rajasthan, from first plan to final detail.">
+  <meta property="og:image" content="assets/images/hero-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/logo-mark.svg" type="image/svg+xml">
 
   <!-- Google Fonts: Cormorant Garamond (headings), Inter (body), Space Mono (labels), Syne (House of Stones) -->
@@ -21,18 +28,30 @@
   <link href="assets/css/components.css" rel="stylesheet">
   <link href="assets/css/pages.css" rel="stylesheet">
   <link href="assets/css/responsive.css" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Studio Etara",
+    "description": "Architecture and interior design studio in Bhilwara, Rajasthan.",
+    "slogan": "The art of subtle living.",
+    "areaServed": "Bhilwara, Rajasthan",
+    "address": { "@type": "PostalAddress", "addressLocality": "Bhilwara", "addressRegion": "Rajasthan", "addressCountry": "IN" },
+    "sameAs": ["https://www.instagram.com/studio.etara"]
+  }
+  </script>
 </head>
 <body class="has-hero">
   <!-- Header is injected by assets/js/components.js -->
   <div id="site-header"></div>
 
   <!-- ===== HERO (slideshow.js) ===== -->
-  <main>
+  <main id="main">
   <section class="hero" data-slideshow data-interval="5500">
-    <div class="hero__slide" data-slide><video src="assets/videos/hero-lamp.mp4" poster="assets/images/hero-1.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="hero__slide" data-slide><img src="assets/images/hero-2.jpg" alt="Interior"></div>
-    <div class="hero__slide" data-slide><img src="assets/images/hero-3.jpg" alt="Interior"></div>
-    <div class="hero__slide" data-slide><img src="assets/images/hero-4.jpg" alt="Interior"></div>
+    <div class="hero__slide" data-slide><video src="assets/videos/hero-lamp.mp4" poster="assets/images/p-hero-lamp.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="hero__slide" data-slide><video src="assets/videos/wardrobe-curtain.mp4" poster="assets/images/p-wardrobe-curtain.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="hero__slide" data-slide><video src="assets/videos/exterior-corridor.mp4" poster="assets/images/p-exterior-corridor.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="hero__slide" data-slide><video src="assets/videos/dream-home.mp4" poster="assets/images/p-dream-home.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
     <div class="hero__dots" data-slide-dots></div>
     <div class="hero__inner">
       <div>
@@ -107,11 +126,11 @@
       </div>
     </div>
     <div class="trio">
-      <figure class="reveal"><div class="frame"><img class="ph-img" src="assets/images/sub-1.jpg" alt="Minimal interior" loading="lazy"></div>
+      <figure class="reveal"><div class="frame"><video class="ph-img" src="assets/videos/sub-minimal.mp4" poster="assets/images/p-sub-minimal.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
         <figcaption><b>Minimal.</b><span>Clean lines, nothing unnecessary.</span></figcaption></figure>
-      <figure class="reveal" data-delay="1"><div class="frame"><img class="ph-img" src="assets/images/sub-2.jpg" alt="Modern interior" loading="lazy"></div>
+      <figure class="reveal" data-delay="1"><div class="frame"><video class="ph-img" src="assets/videos/sub-modern.mp4" poster="assets/images/p-sub-modern.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
         <figcaption><b>Modern.</b><span>Custom detailing and curated textures.</span></figcaption></figure>
-      <figure class="reveal" data-delay="2"><div class="frame"><img class="ph-img" src="assets/images/sub-3.jpg" alt="Timeless interior" loading="lazy"></div>
+      <figure class="reveal" data-delay="2"><div class="frame"><video class="ph-img" src="assets/videos/sub-timeless.mp4" poster="assets/images/p-sub-timeless.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
         <figcaption><b>Timeless.</b><span>Soft tones and ambient light that stay.</span></figcaption></figure>
     </div>
   </section>
@@ -132,11 +151,11 @@
         <p class="mt-4"><a class="link-quiet" href="#" data-hos-link>Explore materials &amp; furnishings &mdash; store at House of Stones &nearr;</a></p>
       </div>
       <div class="details__cards">
-        <figure class="reveal"><div class="frame"><img class="ph-img" src="assets/images/mat-1.jpg" alt="Materials" loading="lazy"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
+        <figure class="reveal"><div class="frame"><img class="ph-img" src="assets/images/mat-1.jpg" alt="Materials" loading="lazy" decoding="async"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
           <b>Materials</b><span>Stone, marble and surfaces chosen for every room, worked out with House of Stones in Bhilwara.</span></figure>
-        <figure class="reveal" data-delay="1"><div class="frame"><img class="ph-img" src="assets/images/mat-2.jpg" alt="Furniture" loading="lazy"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
+        <figure class="reveal" data-delay="1"><div class="frame"><img class="ph-img" src="assets/images/mat-2.jpg" alt="Furniture" loading="lazy" decoding="async"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
           <b>Furniture</b><span>Sofas, beds and pieces selected to fit the design, not just the room.</span></figure>
-        <figure class="reveal" data-delay="2"><div class="frame"><img class="ph-img" src="assets/images/mat-3.jpg" alt="Finishing" loading="lazy"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
+        <figure class="reveal" data-delay="2"><div class="frame"><img class="ph-img" src="assets/images/mat-3.jpg" alt="Finishing" loading="lazy" decoding="async"><img class="watermark" src="assets/icons/logo-mark.svg" alt=""></div>
           <b>Finishing</b><span>Panels, handles, lighting and the last details that make a space feel complete.</span></figure>
       </div>
     </div>
@@ -150,24 +169,27 @@
         <h2 class="display display--md">Designed in the studio. <br><em>Built on site.</em></h2>
         <p class="lead-copy mt-4" style="font-size:.82rem">The art of subtle living. Every Studio Etara space is designed around what the client truly wants &mdash; then seen through, stage by stage, until it&rsquo;s ready to live in.</p>
         <div class="team-ph">
-          <img class="ph-img" src="assets/images/team.svg" alt="Studio team" loading="lazy">
+          <img class="ph-img" src="assets/images/team.jpg" alt="Studio team" loading="lazy" decoding="async">
           <span class="tag">The studio team &middot; photograph to be added</span>
         </div>
       </div>
       <div class="reveal" data-delay="1">
         <p class="quote-serif">&ldquo;bas 5 minute mein wapis aaya&rdquo;</p>
         <p class="micro">The final photos never show the site-day moments &mdash; Studio Etara, &ldquo;Just another day on site&rdquo;</p>
-        <div class="reel" data-slideshow data-interval="2600">
-          <img data-slide src="assets/images/site-1.jpg" alt="Site photo" loading="lazy">
-          <img data-slide src="assets/images/site-2.jpg" alt="Site photo" loading="lazy">
-          <img data-slide src="assets/images/site-3.jpg" alt="Site photo" loading="lazy">
-          <img data-slide src="assets/images/site-4.jpg" alt="Site photo" loading="lazy">
+        <div class="reel" data-slideshow data-interval="4000">
+          <video data-slide src="assets/videos/process-partition.mp4" poster="assets/images/p-process-partition.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <img data-slide src="assets/images/site-1.jpg" alt="Site photo" loading="lazy" decoding="async">
+          <video data-slide src="assets/videos/site-pe-chalte.mp4" poster="assets/images/p-site-pe-chalte.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <img data-slide src="assets/images/site-2.jpg" alt="Site photo" loading="lazy" decoding="async">
+          <video data-slide src="assets/videos/hand-tools-plan.mp4" poster="assets/images/p-hand-tools-plan.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <img data-slide src="assets/images/site-3.jpg" alt="Site photo" loading="lazy" decoding="async">
+          <img data-slide src="assets/images/site-4.jpg" alt="Site photo" loading="lazy" decoding="async">
           <div class="reel__cap">From foundation to finish &mdash; every layer holds a story.</div>
         </div>
         <p class="micro mt-4">The process vs. the project &mdash; drag to compare</p>
         <div class="ba">
-          <img src="assets/images/project-final.jpg" alt="Finished room" loading="lazy">
-          <img class="ba__top" src="assets/images/process-site.jpg" alt="Room under construction" loading="lazy">
+          <img src="assets/images/project-final.jpg" alt="Finished room" loading="lazy" decoding="async">
+          <img class="ba__top" src="assets/images/process-site.jpg" alt="Room under construction" loading="lazy" decoding="async">
           <span class="ba__tag ba__tag--l">The process</span><span class="ba__tag ba__tag--r">The project</span>
           <div class="ba__handle"></div>
           <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the process and the finished project">
@@ -219,5 +241,7 @@
   <script src="assets/js/services-page.js" defer></script>
   <script src="assets/js/project-page.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/project-modal.js" defer></script>
+  <script src="assets/js/media.js" defer></script>
 </body>
 </html>

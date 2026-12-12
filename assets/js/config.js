@@ -12,7 +12,9 @@ window.ETARA_CONFIG = {
   houseOfStonesExternal: false,
 
   // Seconds between slides for the hero / entry slideshows
-  slideInterval: 5500
+  slideInterval: 5500,
+
+  apiBaseUrl: "/api"
 };
 
 /* Point every element marked data-hos-link to the configured URL */

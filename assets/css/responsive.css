@@ -88,3 +88,25 @@
   .site-footer .bottom a { margin-left: 0; margin-right: 1.2rem; }
   .gallery-nav { display: none; }   /* swipe on touch instead */
 }
+
+html, body { overflow-x: clip; }
+body { overflow-wrap: break-word; }
+img, video, svg { max-width: 100%; }
+
+@media (min-width: 992px) {
+  .dtr__sticky { min-height: 32rem; grid-template-rows: 1fr auto; }
+  .dtr__sticky > div:first-child { grid-column: 1; grid-row: 1; align-self: center; }
+  .dtr__stage { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .dtr__caption { position: static; grid-column: 1; grid-row: 2; align-self: end; margin: 0; max-width: 24rem; }
+}
+@media (min-width: 992px) and (max-height: 760px) {
+  .dtr .display--lg { font-size: clamp(2rem, 7vh, 3.4rem); }
+  .dtr__steps { margin-top: 1.2rem; }
+  .dtr__step { padding: .25rem 0 .25rem 1.2rem; }
+  .dtr__step b { font-size: 1.3rem; }
+  .dtr__step small { font-size: .66rem; }
+  .dtr__stage { height: min(68vh, 46rem); }
+}
+@media (max-height: 760px) {
+  .hgal__hint { display: none; }
+}

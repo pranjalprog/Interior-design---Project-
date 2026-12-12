@@ -111,3 +111,6 @@
 .placeholder-note { font-family: var(--font-mono); font-size: .55rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 1.4rem; }
 
 .pgrid--four { grid-template-columns: repeat(4, 1fr); }
+
+.hero__slide video, .hero__slide.is-active video { transform: none; }
+.split__bg video { scale: 1 !important; }
