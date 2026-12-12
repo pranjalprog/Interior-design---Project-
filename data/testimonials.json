@@ -1,17 +1,20 @@
 [
   {
-    "quote": "Dummy testimonial: the team stayed on site till the last detail was right.",
+    "quote": "The team stayed on site till the last detail was right.",
     "name": "Client name to be added",
-    "place": "Bhilwara"
+    "place": "Bhilwara",
+    "image": "assets/images/proj-5.jpg"
   },
   {
-    "quote": "Dummy testimonial: what we saw in the drawings is what we got in the house.",
+    "quote": "What we saw in the drawings is what we got in the house.",
     "name": "Client name to be added",
-    "place": "Bhilwara"
+    "place": "Bhilwara",
+    "image": "assets/images/proj-6.jpg"
   },
   {
-    "quote": "Dummy testimonial: calm process, clear communication, and a home that feels like ours.",
+    "quote": "Calm process, clear communication, and a home that feels like ours.",
     "name": "Client name to be added",
-    "place": "Rajasthan"
+    "place": "Rajasthan",
+    "image": "assets/images/proj-7.jpg"
   }
 ]

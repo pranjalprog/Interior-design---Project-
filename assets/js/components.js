@@ -5,7 +5,12 @@
    Each page only needs:  <div id="site-header"></div>  and  <div id="site-footer"></div>
    ========================================================================== */
 (function () {
-  var LOGO = '<img src="assets/icons/logo-mark.svg" alt="">';
+  /* Animated logo: on hover the inner arch swings open like a door and the studio card slides out */
+  var LOGO = '<svg class="brand__mark" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
+    '<path class="lg-glow" d="M10 38V18a6 6 0 0 1 12 0v20z" fill="currentColor" stroke="none"/>' +
+    '<path class="lg-outer" d="M4 38V16a12 12 0 0 1 24 0v22"/>' +
+    '<path class="lg-door" d="M10 38V18a6 6 0 0 1 12 0v20"/>' +
+    '<path class="lg-base" d="M2 38h28"/></svg>';
 
   /* ---- Header ---- */
   function headerHTML() {
@@ -14,7 +19,14 @@
     '<header class="site-header" id="siteHeader">' +
       '<span class="site-header__progress" aria-hidden="true"></span>' +
       '<nav class="navbar navbar-expand-lg" aria-label="Main navigation">' +
-        '<a class="brand navbar-brand m-0" href="home.html">' + LOGO + '<span>Studio Etara</span></a>' +
+        '<div class="brand-wrap">' +
+          '<a class="brand navbar-brand m-0" href="home.html" aria-label="Studio Etara home">' + LOGO + '<span class="brand__name">Studio Etara</span></a>' +
+          '<div class="brand-flyout" role="group" aria-label="Studio Etara quick links">' +
+            '<p class="brand-flyout__tag">The art of subtle living.</p>' +
+            '<p class="brand-flyout__sub">Architecture &amp; Interiors · Bhilwara, Rajasthan</p>' +
+            '<div class="brand-flyout__links"><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>' +
+          '</div>' +
+        '</div>' +
         '<button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">' +
           '<i class="bi bi-list"></i></button>' +
         '<div class="collapse navbar-collapse" id="mainNav">' +

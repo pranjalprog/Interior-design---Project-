@@ -46,9 +46,19 @@
         <p class="eyebrow">About</p>
         <h2 class="display display--md">Designed in the studio. <br><em>Built on site.</em></h2>
         <p class="lead-copy mt-4" style="font-size:.82rem">The art of subtle living. Every Studio Etara space is designed around what the client truly wants &mdash; then seen through, stage by stage, until it&rsquo;s ready to live in.</p>
-        <div class="team-ph">
-          <img class="ph-img" src="assets/images/team.jpg" alt="Studio team" loading="lazy" decoding="async">
-          <span class="tag">The studio team &middot; photograph to be added</span>
+        <div class="jf" data-journal-feedback>
+          <div class="jf__tabs" role="tablist">
+            <button class="jf__tab is-active" type="button" role="tab" data-jf="blog" aria-selected="true">Journal</button>
+            <button class="jf__tab" type="button" role="tab" data-jf="feedback" aria-selected="false">Client feedback</button>
+          </div>
+          <div class="jf__panel is-active" data-jf-panel="blog" role="tabpanel">
+            <a class="jf__post" href="#"><img src="assets/images/proj-1.jpg" alt="" loading="lazy"><span><small>Journal · Process · Sample post</small><b>Why we stay on site until the last detail is right</b><p>Drawings are only half the job. Here is what daily site visits actually catch.</p></span></a>
+            <a class="jf__post" href="#"><img src="assets/images/draw-1.jpg" alt="" loading="lazy"><span><small>Journal · Design · Sample post</small><b>Reading drawings: what to check before construction begins</b><p>A short checklist for clients before the first brick is laid.</p></span></a>
+            <a class="jf__post" href="#"><img src="assets/images/mat-1.jpg" alt="" loading="lazy"><span><small>Journal · Materials · Sample post</small><b>Stone, wood, light — choosing materials for a calm home</b><p>How a quiet palette makes a Rajasthan home feel timeless.</p></span></a>
+            <a class="jf__post" href="#"><img src="assets/images/svc-interior.jpg" alt="" loading="lazy"><span><small>Journal · Interiors · Sample post</small><b>Small rooms, big feeling: planning space that breathes</b><p>Proportion, storage and light for compact homes.</p></span></a>
+            <a class="jf__more" href="contact.html">Write to us for the full journal →</a>
+          </div>
+          <div class="jf__panel" data-jf-panel="feedback" role="tabpanel" data-render="jf-feedback"></div>
         </div>
       </div>
       <div class="reveal" data-delay="1">
@@ -123,6 +133,7 @@
   <script src="assets/js/slider.js" defer></script>
   <script src="assets/js/tabs.js" defer></script>
   <script src="assets/js/testimonials.js" defer></script>
+  <script src="assets/js/journal.js" defer></script>
   <script src="assets/js/services-page.js" defer></script>
   <script src="assets/js/project-page.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
