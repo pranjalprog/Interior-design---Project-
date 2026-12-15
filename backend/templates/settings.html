@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}
+{% macro inp(key, label, hint='', type='text', secret=False) %}<div class="field"><label for="s_{{ key }}">{{ label }}</label><input id="s_{{ key }}" name="s_{{ key }}" type="{{ type }}" autocomplete="off" {% if secret %}placeholder="{{ '•••••••• saved (leave blank to keep)' if saved[key] else 'not set' }}"{% else %}value="{{ s[key] }}"{% endif %}>{% if hint %}<small>{{ hint }}</small>{% endif %}</div>{% endmacro %}
+{% block body %}
+<div class="head"><div><h1>Settings</h1><p class="muted">Where alerts go and how they are sent.</p></div></div>
+{% if dry %}<div class="alert">Dry-run mode is ON (server setting). Nothing is really sent.</div>{% endif %}
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="save">
+<div class="grid g2e">
+<div class="card"><h2>Studio</h2><div style="margin-top:1rem">
+{{ inp('studio_name', 'Studio name') }}{{ inp('site_url', 'Website address', 'e.g. https://studioetara.in') }}
+{{ inp('admin_url', 'This admin\'s address', 'e.g. https://etara-admin.onrender.com . Used for the "Open" links in alerts.') }}
+{{ inp('allowed_origins', 'Websites allowed to send enquiries', 'Your website address, or * for any. More than one: separate with commas.') }}
+{{ inp('timezone_offset', 'Time zone (hours from UTC)', 'India = 5.5') }}{{ inp('default_country_code', 'Default country code', 'Used for WhatsApp links when a phone has 10 digits. India = 91') }}</div></div>
+<div class="card"><h2>Email alerts</h2><div style="margin-top:1rem">
+<div class="field"><label class="check"><input type="checkbox" name="s_notify_email" {{ 'checked' if s.notify_email == '1' }}> Email the studio for every new enquiry</label></div>
+<div class="field"><label class="check"><input type="checkbox" name="s_send_client_confirmation" {{ 'checked' if s.send_client_confirmation == '1' }}> Send a confirmation email to the client</label></div>
+{{ inp('studio_email', 'Studio email (alerts arrive here)', '') }}
+{{ inp('smtp_host', 'SMTP server', 'Gmail: smtp.gmail.com') }}{{ inp('smtp_port', 'SMTP port', '587 for STARTTLS, 465 for SSL') }}
+<div class="field"><label for="s_smtp_security">Security</label><select id="s_smtp_security" name="s_smtp_security">{% for o in ['starttls','ssl','none'] %}<option {{ 'selected' if s.smtp_security == o }}>{{ o }}</option>{% endfor %}</select></div>
+{{ inp('smtp_user', 'SMTP username', 'Usually your full email address') }}{{ inp('smtp_pass', 'SMTP password', 'Gmail needs an App Password, not your normal password', 'password', True) }}{{ inp('smtp_from', 'Send from (optional)', 'Leave blank to use the username') }}</div></div></div>
+<div class="card"><h2>WhatsApp alerts</h2><div style="margin-top:1rem"><div class="grid g2e"><div>
+<div class="field"><label class="check"><input type="checkbox" name="s_notify_whatsapp" {{ 'checked' if s.notify_whatsapp == '1' }}> Send a WhatsApp message to the studio for every new enquiry</label></div>
+<div class="field"><label for="s_whatsapp_provider">How to send</label><select id="s_whatsapp_provider" name="s_whatsapp_provider">
+<option value="none" {{ 'selected' if s.whatsapp_provider == 'none' }}>Off</option><option value="callmebot" {{ 'selected' if s.whatsapp_provider == 'callmebot' }}>CallMeBot (free, easiest)</option>
+<option value="cloud" {{ 'selected' if s.whatsapp_provider == 'cloud' }}>WhatsApp Cloud API (Meta)</option><option value="twilio" {{ 'selected' if s.whatsapp_provider == 'twilio' }}>Twilio</option></select></div>
+{{ inp('whatsapp_to', 'Studio WhatsApp number', 'With country code, digits only. e.g. 919876543210') }}</div>
+<div><p class="small muted"><b>CallMeBot:</b> from the studio phone, send "I allow callmebot to send me messages" to +34 644 51 95 23 on WhatsApp. It replies with an API key. Paste it below.</p>
+{{ inp('callmebot_apikey', 'CallMeBot API key', '', 'password', True) }}</div></div>
+<details><summary>Cloud API and Twilio details</summary><div class="grid g2e" style="margin-top:1rem"><div><h3>WhatsApp Cloud API</h3>{{ inp('cloud_token', 'Access token', '', 'password', True) }}{{ inp('cloud_phone_id', 'Phone number ID') }}{{ inp('cloud_template', 'Template name (optional)', 'Needed to message you first. One body variable receives the enquiry summary.') }}{{ inp('cloud_lang', 'Template language', 'en, en_US, hi ...') }}</div>
+<div><h3>Twilio</h3>{{ inp('twilio_sid', 'Account SID') }}{{ inp('twilio_token', 'Auth token', '', 'password', True) }}{{ inp('twilio_from', 'WhatsApp sender number', 'Twilio sandbox or approved sender, digits only') }}</div></div></details></div></div>
+<button class="btn" type="submit">Save settings</button></form>
+<div class="grid g2e" style="margin-top:1.4rem">
+<div class="card"><h2>Send a test</h2><p class="muted small">Save first, then test. Result shows at the top.</p><form method="post" class="actions"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button class="btn ghost" name="action" value="test_email">Send test email</button><button class="btn ghost" name="action" value="test_whatsapp">Send test WhatsApp</button></form></div>
+<div class="card"><h2>Change password</h2><form method="post" style="margin-top:1rem"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="password">
+<div class="field"><label>Current password</label><input name="current" type="password" autocomplete="current-password" required></div><div class="field"><label>New password</label><input name="new" type="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label>New password again</label><input name="new2" type="password" minlength="8" autocomplete="new-password" required></div><button class="btn" type="submit">Change password</button></form></div></div>
+{% endblock %}

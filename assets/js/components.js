@@ -49,6 +49,8 @@
               '</ul></li>' +
             '<li class="nav-item"><a class="nav-link" href="about.html" data-page="about.html">About</a></li>' +
           '</ul>' +
+          '<button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode">' +
+            '<span class="theme-toggle__track"><i class="bi bi-sun-fill"></i><i class="bi bi-moon-stars-fill"></i><span class="theme-toggle__knob"></span></span></button>' +
           '<a class="btn-etara btn-etara--cta" href="contact.html">Start a project</a>' +
         '</div>' +
       '</nav>' +
@@ -77,6 +79,9 @@
     /* location opens Google Maps (uses the address if set, otherwise Studio Etara + city) */
     var q = encodeURIComponent((isSet(site.address) ? site.address + " " : "Studio Etara ") + site.city);
     var mapRow = row("geo-alt", (isSet(site.address) ? EtaraData.esc(site.address) : phVal) + ' · ' + EtaraData.esc(site.city), "https://www.google.com/maps/search/?api=1&query=" + q, "Open in Google Maps ↗", true);
+    var be = String((window.ETARA_CONFIG || {}).backendUrl || "").trim();
+    if (be === "same-origin" || be === "/") { be = ""; var hasBe = true; } else { be = be.replace(/\/+$/, ""); hasBe = !!be; }
+    var adminLink = hasBe ? ' · <a href="' + EtaraData.esc(be) + '/admin" rel="noopener">Studio login</a>' : "";
     var igRow = row("instagram", EtaraData.esc(site.instagram), EtaraData.esc(site.instagramUrl), "Open Instagram ↗", true);
     return '' +
     '<footer class="site-footer">' +
@@ -94,7 +99,7 @@
         '<div class="col-6 col-lg-4 contact-line"><h6>Contact</h6><ul>' +
           phoneRow + mailRow + waRow + mapRow + igRow + '</ul></div>' +
       '</div>' +
-      '<div class="bottom"><span>© ' + new Date().getFullYear() + ' Studio Etara</span>' +
+      '<div class="bottom"><span>© ' + new Date().getFullYear() + ' Studio Etara' + adminLink + '</span>' +
         '<span>Also: <a href="#" data-hos-link>House of Stones — stone &amp; materials ↗</a></span></div>' +
     '</footer>';
   }

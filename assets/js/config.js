@@ -16,7 +16,15 @@ window.ETARA_CONFIG = {
 
   apiBaseUrl: "/api",
 
-  // ---- Confirmation email to the VISITOR (EmailJS, no backend) ----
+  // ---- BACKEND (optional, recommended) ----
+  // Put the address of your deployed backend here, e.g. "https://etara-backend.onrender.com" (no trailing slash).
+  // If the SAME server hosts the website and the backend (python backend/app.py), write "same-origin".
+  // When set, every enquiry is sent to the backend, which saves it, emails + WhatsApps the studio,
+  // emails a confirmation to the client, and shows it in the admin panel (/admin).
+  // When empty, the site falls back to the EmailJS settings below (client confirmation email only).
+  backendUrl: "",
+
+  // ---- Fallback: confirmation email to the VISITOR (EmailJS, no backend) ----
   // When someone fills the form, EmailJS mails the details to the email address THEY typed.
   // Setup (free account at https://www.emailjs.com):
   //  1) Email Services -> Add service (Gmail etc.)  -> copy the Service ID

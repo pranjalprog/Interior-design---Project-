@@ -9,16 +9,37 @@ window.EtaraAPI = (function () {
 
   function pretty(p) {
     var rows = [
-      ["Project type", p.projectType], ["Space", p.space], ["City", p.city], ["Size", p.size],
-      ["Budget", p.budget], ["Timeline", p.timeline],
-      ["Materials & furnishings", p.includeMaterials ? "Yes" : "No"], ["Notes", p.message]
+      ["Project type", p.projectType], ["Space", p.space], ["Needs", (p.needs || []).join(", ")], ["City", p.city], ["Area", p.area ? p.area + " sq ft" : ""],
+      ["Rooms", p.rooms], ["Project stage", p.stage], ["Budget", p.budget], ["Start", p.start],
+      ["Style", (p.styles || []).join(", ")], ["Notes", p.notes || p.message], ["Reference", p.reference],
+      ["Best way to reach", p.via], ["Best time", p.time]
     ];
     return rows.filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+  }
+
+  function viaBackend(base, payload) {
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 30000);
+    return fetch(base + "/api/inquiries", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok || !data.ok) { throw new Error(data.error || "Something went wrong. Please try again."); }
+        return { ok: true, confirmation: true, ref: data.ref };
+      });
+    }).catch(function (err) {
+      if (err.name === "AbortError") { throw new Error("The request timed out. Please try again."); }
+      if (err instanceof TypeError) { throw new Error("Could not reach the studio server. Please check your connection and try again."); }
+      throw err;
+    }).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
   }
 
   function submitInquiry(payload) {
     /* hidden honeypot field: bots fill it, people do not. Pretend success, send nothing. */
     if (payload.website) { return Promise.resolve({ ok: true }); }
+
+    /* ---- preferred: our own backend (saves it, alerts the studio, confirms to the client) ---- */
+    var raw = String(cfg().backendUrl || "").trim();
+    if (raw) { return viaBackend(raw === "same-origin" || raw === "/" ? "" : raw.replace(/\/+$/, ""), payload); }
 
     var k = cfg().emailjs || {};
     if (!k.publicKey || !k.serviceId || !k.templateId) {

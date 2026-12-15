@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="assets/js/theme.js"></script>
   <title>Start a Project | Studio Etara</title>
   <meta name="description" content="Tell Studio Etara about your space. It takes about two minutes.">
   <meta name="theme-color" content="#8a4a3a">
@@ -28,6 +29,7 @@
   <link href="assets/css/components.css" rel="stylesheet">
   <link href="assets/css/pages.css" rel="stylesheet">
   <link href="assets/css/responsive.css" rel="stylesheet">
+  <link href="assets/css/fx.css" rel="stylesheet">
 </head>
 <body class="">
   <!-- Header is injected by assets/js/components.js -->
@@ -46,7 +48,8 @@
         <form id="inquiryForm" class="form-etara" novalidate>
           <div class="row g-4">
             <div class="col-md-6"><label class="form-label" for="f-name">Your name</label>
-              <input class="form-control" id="f-name" name="name" type="text" autocomplete="name"><div class="invalid-feedback"></div></div>
+              <div class="d-flex gap-2"><select class="form-select" name="title" id="f-title" aria-label="Title (optional)" style="max-width:5.5rem"><option value="">Title</option><option>Mr.</option><option>Ms.</option></select>
+              <input class="form-control" id="f-name" name="name" type="text" autocomplete="name"></div><div class="invalid-feedback"></div></div>
             <div class="col-md-6"><label class="form-label" for="f-email">Email</label>
               <input class="form-control" id="f-email" name="email" type="email" autocomplete="email"><div class="invalid-feedback"></div></div>
             <div class="col-md-6"><label class="form-label" for="f-phone">Phone</label>
@@ -110,6 +113,7 @@
   <script src="assets/js/components.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/fx.js" defer></script>
   <script src="assets/js/slideshow.js" defer></script>
   <script src="assets/js/accordion.js" defer></script>
   <script src="assets/js/gallery.js" defer></script>
@@ -121,6 +125,7 @@
   <script src="assets/js/services-page.js" defer></script>
   <script src="assets/js/project-page.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/thankyou-walker.js" defer></script>
   <script src="assets/js/project-modal.js" defer></script>
   <script src="assets/js/media.js" defer></script>
 </body>

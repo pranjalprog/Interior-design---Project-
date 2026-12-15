@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block body %}<div class="center"><div class="card"><h1>Studio Etara</h1><p class="muted">Admin sign in</p>
+{% if locked %}<div class="alert bad">Too many wrong attempts. Please wait 10 minutes and try again.</div>{% endif %}
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><div class="field"><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" autofocus required></div>
+<button class="btn" type="submit">Sign in</button></form></div></div>{% endblock %}

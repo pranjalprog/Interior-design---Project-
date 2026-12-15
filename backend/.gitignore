@@ -1,3 +1,4 @@
-.env
-inquiries.jsonl
+data/
+*.db
 __pycache__/
+.env

@@ -1,0 +1,8 @@
+{
+  "name": "etara-room3d",
+  "private": true,
+  "description": "Source of assets/js/room3d.js (the 3D room). Rebuild: npm install && npm run build",
+  "scripts": { "build": "esbuild src/room3d.js --bundle --minify --format=iife --global-name=EtaraRoom3D --target=es2019 --outfile=../../assets/js/room3d.js" },
+  "dependencies": { "three": "^0.187.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
