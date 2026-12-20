@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}{{ e.ref }}{% endblock %}
+{% block body %}
+<p><a href="{{ url_for('enquiries') }}">← All enquiries</a></p>
+<div class="head"><div><h1>{{ e.ref }}</h1><p class="muted">Received {{ e.created_at|local }} · <span class="badge b-{{ STATUS_CLASS[e.status] }}">{{ e.status }}</span></p></div>
+<div class="actions"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/{{ e.phone|wa }}?text={{ urlq(wa_text) }}">WhatsApp client</a><a class="btn ghost" href="tel:{{ e.phone }}">Call</a><a class="btn ghost" href="mailto:{{ e.email }}">Email</a></div></div>
+<div class="grid g2">
+<div>
+<div class="card"><h2>Brief</h2><dl class="kv" style="margin-top:1rem"><dt>Name</dt><dd>{{ e.name }}</dd><dt>Phone</dt><dd>{{ e.phone }}</dd><dt>Email</dt><dd>{{ e.email }}</dd>
+{% for k, v in rows %}<dt>{{ k }}</dt><dd>{% if k == 'Reference link' and (v|safe_url) %}<a href="{{ v|safe_url }}" target="_blank" rel="noopener noreferrer">{{ v }}</a>{% else %}{{ v }}{% endif %}</dd>{% endfor %}
+<dt>Source</dt><dd>{{ e.source }}</dd></dl></div>
+<div class="card"><h2>Alerts sent for this enquiry</h2><div class="pills" style="margin:.9rem 0">
+{% for kind, label in [('email_studio','Email to studio'),('whatsapp','WhatsApp to studio'),('email_client','Confirmation to client')] %}{% set d = ns[kind][0] %}
+<span class="pill {{ 'ok' if d == 'sent' else ('bad' if d.startswith('failed') else 'skip') }}" title="{{ d }}">{{ label }}: {{ d.split(':')[0] }}</span>{% endfor %}</div>
+{% for kind in ['email_studio','whatsapp','email_client'] %}{% if ns[kind][0] != 'sent' and ns[kind][0] != 'not attempted' %}<p class="small muted">{{ kind }}: {{ ns[kind][0] }}</p>{% endif %}{% endfor %}
+<form method="post" class="actions"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="resend">
+<button class="btn ghost" name="which" value="email_studio">Resend email</button><button class="btn ghost" name="which" value="whatsapp">Resend WhatsApp</button><button class="btn ghost" name="which" value="email_client">Resend client mail</button></form></div>
+<details class="card danger"><summary>Delete this enquiry</summary><form method="post" style="margin-top:1rem"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="delete">
+<div class="field"><label>Type {{ e.ref }} to confirm</label><input name="confirm" autocomplete="off"></div><button class="btn danger" type="submit">Delete permanently</button></form></details>
+</div>
+<div>
+<div class="card"><h2>Order tracking</h2><form method="post" style="margin-top:1rem"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="status">
+<div class="field"><label for="st">Status</label><select id="st" name="status">{% for s in STATUSES %}<option {{ 'selected' if s == e.status }}>{{ s }}</option>{% endfor %}</select></div><button class="btn" type="submit">Update status</button></form>
+<form method="post" style="margin-top:1.4rem"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="note"><div class="field"><label for="nt">Add a note</label><textarea id="nt" name="note" rows="3" placeholder="Called on Monday, site visit fixed for Friday…"></textarea></div><button class="btn ghost" type="submit">Save note</button></form></div>
+<div class="card"><h2>History</h2><ul class="timeline" style="margin-top:1rem">
+{% for ev in events %}<li class="k-{{ ev.kind }} {{ 'bad' if ev.detail.startswith('failed') }}"><time>{{ ev.ts|local }} · {{ ev.actor }}</time><b>{{ ev.kind.replace('_', ' ') }}</b><div>{{ ev.detail }}</div></li>{% endfor %}</ul></div>
+</div></div>
+{% endblock %}

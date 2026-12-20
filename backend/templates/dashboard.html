@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block body %}
+<div class="head"><div><h1>Dashboard</h1><p class="muted">Every enquiry from the website lands here.</p></div><a class="btn ghost" href="{{ url_for('export_csv') }}">Export CSV</a></div>
+{% if dry %}<div class="alert">Dry-run mode is ON: emails and WhatsApp are only logged, not sent.</div>{% endif %}
+{% for g in gaps %}<div class="alert">{{ g }} <a href="{{ url_for('settings') }}">Open Settings</a></div>{% endfor %}
+{% if fails %}<div class="alert bad"><b>Some alerts failed in the last 2 days.</b>{% for f in fails %}<div class="small">{{ f.ts|local }} · {{ f.kind }} · {{ f.ref or 'system' }} · {{ f.detail }}</div>{% endfor %}</div>{% endif %}
+<div class="grid g4" style="margin-bottom:1.4rem">
+<div class="stat"><b>{{ total }}</b><span>Total enquiries</span></div><div class="stat"><b>{{ today }}</b><span>Today</span></div><div class="stat"><b>{{ week }}</b><span>Last 7 days</span></div>
+<div class="stat"><b>{{ counts.get('New', 0) }}</b><span>Waiting for reply</span></div><div class="stat"><b>{{ counts.get('Confirmed', 0) + counts.get('In progress', 0) }}</b><span>Confirmed / running</span></div></div>
+<div class="grid g2"><div class="card"><h2>Latest enquiries</h2>
+{% if recent %}<div class="tablewrap"><table><tr><th>Ref</th><th>Name</th><th>Space</th><th>Status</th></tr>
+{% for r in recent %}<tr><td><a href="{{ url_for('enquiry', eid=r.id) }}">{{ r.ref }}</a><div class="small muted">{{ r.created_at|local }}</div></td><td>{{ r.name }}<div class="small muted">{{ r.phone }}</div></td><td>{{ r.space }}</td><td><span class="badge b-{{ STATUS_CLASS[r.status] }}">{{ r.status }}</span></td></tr>{% endfor %}</table></div>
+<p><a href="{{ url_for('enquiries') }}">See all enquiries →</a></p>{% else %}<p class="muted">No enquiries yet. Submit the website form once to test.</p>{% endif %}</div>
+<div class="card"><h2>Pipeline</h2><table>{% for s in STATUSES %}<tr><td><a href="{{ url_for('enquiries', status=s) }}">{{ s }}</a></td><td style="text-align:right"><b>{{ counts.get(s, 0) }}</b></td></tr>{% endfor %}</table></div></div>
+{% endblock %}

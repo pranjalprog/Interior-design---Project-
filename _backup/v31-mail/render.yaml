@@ -1,0 +1,45 @@
+# Render.com blueprint for Studio Etara (website + enquiry backend + admin on ONE server).
+# Use: Render -> New -> Blueprint -> pick this repo. (A copy of this file sits at the project root, where Render looks for it.)
+# A persistent disk keeps the enquiry database safe across restarts/deploys (disks need a paid plan: "starter").
+# On the free plan remove the "disk" block and DATA_DIR: alerts still work, but saved enquiries reset on every deploy.
+services:
+  - type: web
+    name: etara-backend
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    disk:
+      name: etara-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false        # you type this in the Render dashboard
+      # ---- studio alerts (can also be changed later in /admin > Settings) ----
+      - key: ETARA_STUDIO_EMAIL
+        value: etarastudio@gmail.com
+      - key: ETARA_SMTP_HOST
+        value: smtp.gmail.com
+      - key: ETARA_SMTP_PORT
+        value: "587"
+      - key: ETARA_SMTP_SECURITY
+        value: starttls
+      - key: ETARA_SMTP_USER
+        value: etarastudio@gmail.com
+      - key: ETARA_SMTP_PASS
+        sync: false        # Gmail APP password (16 letters), typed in the Render dashboard
+      - key: ETARA_WHATSAPP_PROVIDER
+        value: callmebot
+      - key: ETARA_WHATSAPP_TO
+        value: "917023011751"
+      - key: ETARA_CALLMEBOT_APIKEY
+        sync: false        # key that CallMeBot sends you on WhatsApp, typed in the Render dashboard

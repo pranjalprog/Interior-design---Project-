@@ -15,8 +15,12 @@
   --charcoal: #1c1a19;     /* footer, dark buttons */
   --ink: #2a2523;          /* body text */
   --muted: #6f655e;        /* secondary text */
-  --line: rgba(42, 37, 35, 0.16); /* hairline dividers */
+  --line: rgba(var(--ink-rgb), 0.16); /* hairline dividers */
   --gold: #c9a05a;         /* House of Stones accent */
+  --ink-rgb: 42, 37, 35;   /* ink as r,g,b so borders / tints can follow the theme */
+  --chip-on: var(--charcoal); /* selected chips, dark buttons */
+  --glass: rgba(255, 255, 255, 0.35);
+  color-scheme: light;
 
   /* ---- Fonts ---- */
   --font-serif: "Cormorant Garamond", "Times New Roman", serif;
@@ -30,6 +34,16 @@
   --nav-h: 72px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+
+/* ---- DARK THEME: same tokens, night values (switch: theme.js + the header toggle) ---- */
+html[data-theme="dark"] {
+  --cream: #161312; --sand: #1f1b19; --offwhite: #27211f;
+  --ink: #ece4d9; --muted: #a89e94; --ink-rgb: 236, 228, 217;
+  --terracotta: #bb6a52; --terracotta-dark: #9c5440; --charcoal: #0c0a09; --gold: #d3ad68;
+  --chip-on: #8a4a3a; --glass: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+html.theme-anim body, html.theme-anim body *:not(video):not(canvas) { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease !important; }
 
 /* ---- Reset-ish ---- */
 html { scroll-behavior: smooth; }            /* smooth anchor scrolling */

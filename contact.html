@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="assets/js/theme.js"></script>
   <title>Start a Project | Studio Etara</title>
   <meta name="description" content="Tell Studio Etara about your space. It takes about two minutes.">
   <meta name="theme-color" content="#8a4a3a">
@@ -28,6 +29,7 @@
   <link href="assets/css/components.css" rel="stylesheet">
   <link href="assets/css/pages.css" rel="stylesheet">
   <link href="assets/css/responsive.css" rel="stylesheet">
+  <link href="assets/css/fx.css" rel="stylesheet">
 </head>
 <body class="">
   <!-- Header is injected by assets/js/components.js -->
@@ -46,7 +48,8 @@
         <form id="inquiryForm" class="form-etara" novalidate>
           <div class="row g-4">
             <div class="col-md-6"><label class="form-label" for="f-name">Your name</label>
-              <input class="form-control" id="f-name" name="name" type="text" autocomplete="name"><div class="invalid-feedback"></div></div>
+              <div class="d-flex gap-2"><select class="form-select" name="title" id="f-title" aria-label="Title (optional)" style="max-width:5.5rem"><option value="">Title</option><option>Mr.</option><option>Ms.</option></select>
+              <input class="form-control" id="f-name" name="name" type="text" autocomplete="name"></div><div class="invalid-feedback"></div></div>
             <div class="col-md-6"><label class="form-label" for="f-email">Email</label>
               <input class="form-control" id="f-email" name="email" type="email" autocomplete="email"><div class="invalid-feedback"></div></div>
             <div class="col-md-6"><label class="form-label" for="f-phone">Phone</label>
@@ -83,16 +86,16 @@
 
           <ul class="contact-list">
             <li><span class="ico"><i class="bi bi-geo-alt"></i></span><div><small>Studio</small><span>Bhilwara, Rajasthan</span></div></li>
-            <li><span class="ico"><i class="bi bi-telephone"></i></span><div><small>Phone</small><span class="ph" data-site-field="phone">[ to be added ]</span></div></li>
-            <li><span class="ico"><i class="bi bi-envelope"></i></span><div><small>Email</small><span class="ph" data-site-field="email">[ to be added ]</span></div></li>
-            <li><span class="ico"><i class="bi bi-whatsapp"></i></span><div><small>WhatsApp</small><span class="ph" data-site-field="whatsapp">[ to be added ]</span></div></li>
+            <li><span class="ico"><i class="bi bi-telephone"></i></span><div><small>Phone</small><span data-site-field="phone">+91 70230 11751</span></div></li>
+            <li><span class="ico"><i class="bi bi-envelope"></i></span><div><small>Email</small><span data-site-field="email">etarastudio@gmail.com</span></div></li>
+            <li><span class="ico"><i class="bi bi-whatsapp"></i></span><div><small>WhatsApp</small><span data-site-field="whatsapp">+91 70230 11751</span></div></li>
             <li><span class="ico"><i class="bi bi-instagram"></i></span><div><small>Instagram</small>
               <a class="link-quiet" href="https://www.instagram.com/studio.etara?jplx=MWQ1dnVwa3UxbWxiOQ==" target="_blank" rel="noopener">@studio.etara</a></div></li>
           </ul>
 
           <div class="contact-card__cta">
             <a class="btn-etara btn-etara--dark" href="https://www.instagram.com/studio.etara?jplx=MWQ1dnVwa3UxbWxiOQ==" target="_blank" rel="noopener"><i class="bi bi-instagram"></i> Instagram</a>
-            <a class="btn-etara btn-etara--outline" href="#" data-whatsapp aria-disabled="true"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+            <a class="btn-etara btn-etara--outline" href="https://wa.me/917023011751" target="_blank" rel="noopener" data-whatsapp><i class="bi bi-whatsapp"></i> WhatsApp</a>
           </div>
         </aside>
       </div>
@@ -107,9 +110,11 @@
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/whatsapp-handoff.js" defer></script>
   <script src="assets/js/components.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/fx.js" defer></script>
   <script src="assets/js/slideshow.js" defer></script>
   <script src="assets/js/accordion.js" defer></script>
   <script src="assets/js/gallery.js" defer></script>
@@ -121,7 +126,9 @@
   <script src="assets/js/services-page.js" defer></script>
   <script src="assets/js/project-page.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/thankyou-walker.js" defer></script>
   <script src="assets/js/project-modal.js" defer></script>
+  <script src="assets/js/site-crew-loader.js" defer></script>
   <script src="assets/js/media.js" defer></script>
 </body>
 </html>

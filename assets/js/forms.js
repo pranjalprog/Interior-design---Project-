@@ -1,7 +1,7 @@
 /* ==========================================================================
    forms.js
    "Start a project" form: front-end validation + success message.
-   Sending is done by EtaraAPI.submitInquiry() in api.js (EmailJS, no backend).
+   Sending is done by EtaraAPI.submitInquiry() in api.js (our backend, or EmailJS as a fallback).
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", function () {
   var form = document.getElementById("inquiryForm");
@@ -51,15 +51,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* Build the payload exactly as a future API would receive it */
     var payload = {
-      name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(),
+      title: (form.elements.title ? form.elements.title.value : ""), name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(),
       city: form.elements.city.value.trim(), projectType: form.elements.projectType.value,
       includeMaterials: form.elements.materials.checked, message: form.elements.message.value.trim()
     };
     var eb = document.getElementById("formError"); if (eb) { eb.hidden = true; }
     submitBtn.disabled = true; submitBtn.firstChild.textContent = "Sending… ";
-    EtaraAPI.submitInquiry(payload).then(function () {
+    EtaraAPI.submitInquiry(payload).then(function (res) {
       form.style.display = "none";
+      if (res && res.ref) { var sp = success.querySelector("p, .lead-copy") || success; sp.textContent = sp.textContent.replace(/\s*Your reference number is .*$/, "") + " Your reference number is " + res.ref + "."; }
       success.classList.add("is-shown");
+      if (window.EtaraThanks) { window.EtaraThanks.play(form.elements.name.value, res && res.ref, form.elements.title ? form.elements.title.value : ""); }
       success.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function (err) {
       var box = document.getElementById("formError");

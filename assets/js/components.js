@@ -6,11 +6,12 @@
    ========================================================================== */
 (function () {
   /* Animated logo: on hover the inner arch swings open like a door and the studio card slides out */
-  var LOGO = '<svg class="brand__mark" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
-    '<path class="lg-glow" d="M10 38V18a6 6 0 0 1 12 0v20z" fill="currentColor" stroke="none"/>' +
-    '<path class="lg-outer" d="M4 38V16a12 12 0 0 1 24 0v22"/>' +
-    '<path class="lg-door" d="M10 38V18a6 6 0 0 1 12 0v20"/>' +
-    '<path class="lg-base" d="M2 38h28"/></svg>';
+  /* New Studio Etara mark (arch + S/E monogram), same shape as assets/icons/logo-mark.svg.
+     lg-outer = arch with the S, lg-door = the E (swings on hover), lg-glow = warm light inside the arch. */
+  var LOGO = '<svg class="brand__mark" viewBox="20 20 600 740" fill="none" stroke="currentColor" stroke-width="28" aria-hidden="true">' +
+    '<path class="lg-glow" d="M52 724V317A269 269 0 0 1 590 317V724z" fill="currentColor" stroke="none"/>' +
+    '<path class="lg-outer" d="M590 742V317A269 269 0 0 0 52 317V724H128C170 724 196 694 196 648C196 590 138 566 138 512C138 460 160 420 208 420H455"/>' +
+    '<path class="lg-door" d="M590 245H285V420M285 464V724H455"/></svg>';
 
   /* ---- Header ---- */
   function headerHTML() {
@@ -49,6 +50,8 @@
               '</ul></li>' +
             '<li class="nav-item"><a class="nav-link" href="about.html" data-page="about.html">About</a></li>' +
           '</ul>' +
+          '<button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode">' +
+            '<span class="theme-toggle__track"><i class="bi bi-sun-fill"></i><i class="bi bi-moon-stars-fill"></i><span class="theme-toggle__knob"></span></span></button>' +
           '<a class="btn-etara btn-etara--cta" href="contact.html">Start a project</a>' +
         '</div>' +
       '</nav>' +
@@ -75,8 +78,13 @@
     var mailRow = row("envelope", isSet(site.email) ? EtaraData.esc(site.email) : phVal, isSet(site.email) ? "mailto:" + EtaraData.esc(site.email) : "", "Send an email ↗");
     var waRow = row("whatsapp", digitsOf(site.whatsapp).length >= 10 ? EtaraData.esc(site.whatsapp) : phVal, digitsOf(site.whatsapp).length >= 10 ? "https://wa.me/" + digitsOf(site.whatsapp) : "", "Chat on WhatsApp ↗", true);
     /* location opens Google Maps (uses the address if set, otherwise Studio Etara + city) */
-    var q = encodeURIComponent((isSet(site.address) ? site.address + " " : "Studio Etara ") + site.city);
-    var mapRow = row("geo-alt", (isSet(site.address) ? EtaraData.esc(site.address) : phVal) + ' · ' + EtaraData.esc(site.city), "https://www.google.com/maps/search/?api=1&query=" + q, "Open in Google Maps ↗", true);
+    /* address already names the city (e.g. "Bhilwara, Rajasthan")? then do not repeat the city */
+    var hasCity = isSet(site.address) && String(site.address).toLowerCase().indexOf(String(site.city || "").toLowerCase()) !== -1;
+    var q = encodeURIComponent((isSet(site.address) ? site.address + (hasCity ? "" : " " + site.city) : "Studio Etara " + site.city));
+    var mapRow = row("geo-alt", (isSet(site.address) ? EtaraData.esc(site.address) : phVal) + (hasCity ? "" : ' · ' + EtaraData.esc(site.city)), "https://www.google.com/maps/search/?api=1&query=" + q, "Open in Google Maps ↗", true);
+    var be = String((window.ETARA_CONFIG || {}).backendUrl || "").trim();
+    if (be === "same-origin" || be === "/") { be = ""; var hasBe = true; } else { be = be.replace(/\/+$/, ""); hasBe = !!be; }
+    var adminLink = hasBe ? ' · <a href="' + EtaraData.esc(be) + '/admin" rel="noopener">Studio login</a>' : "";
     var igRow = row("instagram", EtaraData.esc(site.instagram), EtaraData.esc(site.instagramUrl), "Open Instagram ↗", true);
     return '' +
     '<footer class="site-footer">' +
@@ -94,7 +102,7 @@
         '<div class="col-6 col-lg-4 contact-line"><h6>Contact</h6><ul>' +
           phoneRow + mailRow + waRow + mapRow + igRow + '</ul></div>' +
       '</div>' +
-      '<div class="bottom"><span>© ' + new Date().getFullYear() + ' Studio Etara</span>' +
+      '<div class="bottom"><span>© ' + new Date().getFullYear() + ' Studio Etara' + adminLink + '</span>' +
         '<span>Also: <a href="#" data-hos-link>House of Stones — stone &amp; materials ↗</a></span></div>' +
     '</footer>';
   }
@@ -103,7 +111,19 @@
   function fillSiteFields(site) {
     document.querySelectorAll("[data-site-field]").forEach(function (el) {
       var v = site[el.dataset.siteField];
-      if (v && v !== "To be added") { el.classList.remove("ph"); el.textContent = v; }
+      if (v && v !== "To be added") {
+        el.classList.remove("ph"); el.textContent = v;
+        /* make phone / email / WhatsApp tappable */
+        var f = el.dataset.siteField, d = String(v).replace(/\D/g, ""), href = "";
+        if (f === "phone" && d.length >= 8) { href = "tel:+" + d; }
+        else if (f === "email" && /@/.test(v)) { href = "mailto:" + v; }
+        else if (f === "whatsapp" && d.length >= 10) { href = "https://wa.me/" + d; }
+        if (href && el.tagName !== "A" && !el.querySelector("a")) {
+          var a = document.createElement("a"); a.className = "link-quiet"; a.href = href; a.textContent = v;
+          if (f === "whatsapp") { a.target = "_blank"; a.rel = "noopener"; }
+          el.textContent = ""; el.appendChild(a);
+        }
+      }
     });
     var digits = String(site.whatsapp || "").replace(/\D/g, "");
     document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
@@ -122,8 +142,8 @@
       /* Fallback text is used if site.json cannot be loaded */
       var fallback = { name: "Studio Etara", tagline: "The art of subtle living.",
         summary: "Minimal. Modern. Timeless. Architecture & Interiors · Bhilwara, Rajasthan",
-        phone: "To be added", email: "To be added", address: "To be added", city: "Bhilwara",
-        instagram: "@studio.etara", whatsapp: "To be added",
+        phone: "+91 70230 11751", email: "etarastudio@gmail.com", address: "Bhilwara, Rajasthan", city: "Bhilwara",
+        instagram: "@studio.etara", whatsapp: "+91 70230 11751",
         instagramUrl: "https://www.instagram.com/studio.etara?jplx=MWQ1dnVwa3UxbWxiOQ==" };
       EtaraData.get("site").catch(function () { return fallback; }).then(function (site) {
         fillSiteFields(site);

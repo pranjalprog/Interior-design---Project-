@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>{% block title %}Admin{% endblock %} · Studio Etara</title><link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}"></head>
+<body>
+{% if session.get('admin') %}
+<header class="top"><a class="brand" href="{{ url_for('dashboard') }}">Studio Etara · Admin</a>
+<nav>{% set p = request.path %}
+<a href="{{ url_for('dashboard') }}" class="{{ 'on' if p == '/admin' }}">Dashboard</a>
+<a href="{{ url_for('enquiries') }}" class="{{ 'on' if p.startswith('/admin/enquiries') }}">Enquiries</a>
+<a href="{{ url_for('activity') }}" class="{{ 'on' if p.startswith('/admin/activity') }}">History</a>
+<a href="{{ url_for('settings') }}" class="{{ 'on' if p.startswith('/admin/settings') }}">Settings</a></nav>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn ghost" type="submit">Sign out</button></form></header>
+{% endif %}
+<main>{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}</main></body></html>

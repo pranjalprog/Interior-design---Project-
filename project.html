@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="assets/js/theme.js"></script>
   <title>Project | Studio Etara</title>
   <meta name="description" content="A Studio Etara project story: the process versus the product.">
   <meta name="theme-color" content="#8a4a3a">
@@ -28,6 +29,7 @@
   <link href="assets/css/components.css" rel="stylesheet">
   <link href="assets/css/pages.css" rel="stylesheet">
   <link href="assets/css/responsive.css" rel="stylesheet">
+  <link href="assets/css/fx.css" rel="stylesheet">
 </head>
 <body class="">
   <!-- Header is injected by assets/js/components.js -->
@@ -41,7 +43,7 @@
     </div>
     <div class="story__info">
       <p class="eyebrow">Work &middot; Studio story</p>
-      <h1 class="story__title" data-field="name">[ PROJECT NAME ]</h1>
+      <h1 class="story__title" data-field="name">Siddham</h1>
       <p class="story__quote">&ldquo;Every beautiful space starts with a process.&rdquo;</p>
       <dl class="meta-grid">
         <div><dt>Space</dt><dd>The process &middot; The product</dd></div>
@@ -58,8 +60,8 @@
   <section class="section">
     <p class="eyebrow">The process vs. the project</p>
     <div class="ba" style="max-width:56rem">
-      <img src="assets/images/project-final.jpg" alt="Finished room" loading="lazy" decoding="async">
-      <img class="ba__top" src="assets/images/process-site.jpg" alt="Room under construction" loading="lazy" decoding="async">
+      <img src="assets/images/ba-final.jpg" alt="The same wall, finished" loading="lazy" decoding="async">
+      <img class="ba__top" src="assets/images/ba-site.jpg" alt="The same wall under construction" loading="lazy" decoding="async">
       <span class="ba__tag ba__tag--l">The process</span><span class="ba__tag ba__tag--r">The project</span>
       <div class="ba__handle"></div>
       <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the process and the finished project">
@@ -78,17 +80,24 @@
         <button type="button" data-tab="execution">04 Execution</button>
         <button type="button" data-tab="final">05 Final space</button>
       </div>
-      <div class="step-panel" data-panel="brief"><div class="frame hatch"><div><span class="micro">Image to be added</span><b>Brief</b><span class="micro">Notes from the first meeting</span></div></div>
+      <div class="step-panel" data-panel="brief"><div class="frame"><img class="ph-img" src="assets/images/step-brief.jpg" alt="Measuring tape in hand on site" loading="lazy" decoding="async"></div>
         <div><h3>Brief</h3><p class="lead-copy">We listen first: how you live, what you need, what you love, and what the site allows.</p></div></div>
-      <div class="step-panel" data-panel="concept"><div class="frame hatch"><div><span class="micro">Image to be added</span><b>Concept</b><span class="micro">Concept boards or sketches</span></div></div>
+      <div class="step-panel" data-panel="concept"><div class="frame"><img class="ph-img" src="assets/images/draw-1.jpg" alt="Floor plan sheet" loading="lazy" decoding="async"></div>
         <div><h3>Concept</h3><p class="lead-copy">From sketches, details and decisions to the final vision.</p></div></div>
-      <div class="step-panel" data-panel="design"><div class="frame hatch"><div><span class="micro">Image to be added</span><b>Design</b><span class="micro">Drawings or 3D visualisation</span></div></div>
+      <div class="step-panel" data-panel="design"><div class="frame"><img class="ph-img" src="assets/images/draw-2.jpg" alt="3D view of a drawing room on a tablet" loading="lazy" decoding="async"></div>
         <div><h3>Design</h3><p class="lead-copy">Detailed drawings and 3D views so you can see the space before it is built.</p></div></div>
-      <div class="step-panel" data-panel="execution"><div class="frame hatch"><div><span class="micro">Image to be added</span><b>Execution</b><span class="micro">Site photographs</span></div></div>
+      <div class="step-panel" data-panel="execution"><div class="frame"><img class="ph-img" src="assets/images/step-execution.jpg" alt="Wall with lit strips under construction on site" loading="lazy" decoding="async"></div>
         <div><h3>Execution</h3><p class="lead-copy">The studio stays on site, checking each stage against the drawings.</p></div></div>
-      <div class="step-panel" data-panel="final"><div class="frame hatch"><div><span class="micro">Image to be added</span><b>Final space</b><span class="micro">Finished room photograph</span></div></div>
+      <div class="step-panel" data-panel="final"><div class="frame"><img class="ph-img" src="assets/images/ba-final.jpg" alt="The same wall, finished" loading="lazy" decoding="async"></div>
         <div><h3>Final space</h3><p class="lead-copy">Handover of a space that feels exactly like the drawing.</p></div></div>
     </div>
+  </section>
+
+  <!-- Project photographs: filled by project-gallery.js from "gallery" in data/projects.json (hidden when a project has none) -->
+  <section class="section" data-render="project-gallery" hidden>
+    <p class="eyebrow">Photographs</p>
+    <h2 class="display display--md mb-5">Inside the <em>project.</em></h2>
+    <div class="pgal"></div>
   </section>
 
   <section class="section section--sand">
@@ -117,9 +126,11 @@
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/whatsapp-handoff.js" defer></script>
   <script src="assets/js/components.js" defer></script>
   <script src="assets/js/nav.js" defer></script>
   <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/fx.js" defer></script>
   <script src="assets/js/slideshow.js" defer></script>
   <script src="assets/js/accordion.js" defer></script>
   <script src="assets/js/gallery.js" defer></script>
@@ -130,8 +141,11 @@
   <script src="assets/js/testimonials.js" defer></script>
   <script src="assets/js/services-page.js" defer></script>
   <script src="assets/js/project-page.js" defer></script>
+  <script src="assets/js/project-gallery.js" defer></script>
   <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/thankyou-walker.js" defer></script>
   <script src="assets/js/project-modal.js" defer></script>
+  <script src="assets/js/site-crew-loader.js" defer></script>
   <script src="assets/js/media.js" defer></script>
 </body>
 </html>

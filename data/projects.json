@@ -9,11 +9,61 @@
     "image": "assets/images/proj-1.jpg",
     "summary": "Homes planned from the layout up, from facade to interiors.",
     "video": "assets/videos/exterior-corridor.mp4",
-    "poster": "assets/images/p-exterior-corridor.jpg"
+    "poster": "assets/images/p-exterior-corridor.jpg",
+    "gallery": [
+      {
+        "src": "assets/images/siddham/siddham-01.jpg",
+        "alt": "Front of the house"
+      },
+      {
+        "src": "assets/images/siddham/siddham-02.jpg",
+        "alt": "Facade and entrance gate"
+      },
+      {
+        "src": "assets/images/siddham/siddham-03.jpg",
+        "alt": "Lit wall panels at the entrance"
+      },
+      {
+        "src": "assets/images/siddham/siddham-04.jpg",
+        "alt": "Entrance corridor with inlaid floor"
+      },
+      {
+        "src": "assets/images/siddham/siddham-05.jpg",
+        "alt": "Dining and staircase"
+      },
+      {
+        "src": "assets/images/siddham/siddham-06.jpg",
+        "alt": "Living room media wall"
+      },
+      {
+        "src": "assets/images/siddham/siddham-07.jpg",
+        "alt": "Lounge with sculpted ceiling"
+      },
+      {
+        "src": "assets/images/siddham/siddham-08.jpg",
+        "alt": "Sitting area under the ring light"
+      },
+      {
+        "src": "assets/images/siddham/siddham-09.jpg",
+        "alt": "Kitchen"
+      },
+      {
+        "src": "assets/images/siddham/siddham-10.jpg",
+        "alt": "Bedroom with fluted headboard wall"
+      },
+      {
+        "src": "assets/images/siddham/siddham-11.jpg",
+        "alt": "Dressing room"
+      },
+      {
+        "src": "assets/images/siddham/siddham-12.jpg",
+        "alt": "Wash area"
+      }
+    ]
   },
   {
     "id": "project-2",
-    "name": "[ PROJECT NAME ]",
+    "name": "Siddham",
     "type": "Living space",
     "location": "Location to be added",
     "year": "To be added",
@@ -25,7 +75,7 @@
   },
   {
     "id": "project-3",
-    "name": "[ PROJECT NAME ]",
+    "name": "Siddham",
     "type": "Bedroom",
     "location": "Location to be added",
     "year": "To be added",
@@ -37,7 +87,7 @@
   },
   {
     "id": "project-4",
-    "name": "[ PROJECT NAME ]",
+    "name": "Siddham",
     "type": "Kitchen and dining",
     "location": "Location to be added",
     "year": "To be added",
@@ -49,7 +99,7 @@
   },
   {
     "id": "project-5",
-    "name": "[ PROJECT NAME ]",
+    "name": "Siddham",
     "type": "Walk-in wardrobe",
     "location": "Location to be added",
     "year": "To be added",
@@ -61,7 +111,7 @@
   },
   {
     "id": "project-6",
-    "name": "[ PROJECT NAME ]",
+    "name": "Siddham",
     "type": "Media room",
     "location": "Location to be added",
     "year": "To be added",
@@ -73,7 +123,7 @@
   },
   {
     "id": "project-7",
-    "name": "[ PROJECT NAME ]",
+    "name": "Siddham",
     "type": "Master suite",
     "location": "Location to be added",
     "year": "To be added",
@@ -85,7 +135,7 @@
   },
   {
     "id": "project-8",
-    "name": "[ PROJECT NAME ]",
+    "name": "Siddham",
     "type": "Entrance and foyer",
     "location": "Location to be added",
     "year": "To be added",

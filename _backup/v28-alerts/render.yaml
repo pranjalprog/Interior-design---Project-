@@ -1,0 +1,23 @@
+# Render.com blueprint. A persistent disk keeps the enquiry database safe across restarts/deploys
+# (disks need a paid Render plan). On the free plan the database resets on every deploy.
+services:
+  - type: web
+    name: etara-backend
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    disk:
+      name: etara-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false        # you type this in the Render dashboard

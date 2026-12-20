@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}History{% endblock %}
+{% block body %}
+<div class="head"><div><h1>History</h1><p class="muted">Everything that happened: new enquiries, alerts sent, status changes, notes, sign-ins and settings changes. {{ total }} entries.</p></div></div>
+<form class="filters" method="get"><select name="kind" onchange="this.form.submit()"><option value="">All activity</option>{% for k in kinds %}<option value="{{ k }}" {{ 'selected' if k == kind }}>{{ k.replace('_', ' ') }}</option>{% endfor %}</select><noscript><button class="btn" type="submit">Filter</button></noscript></form>
+<div class="card tablewrap"><table><tr><th>When</th><th>What</th><th>Enquiry</th><th>Detail</th><th>By</th></tr>
+{% for r in rows %}<tr><td class="small">{{ r.ts|local }}</td><td><span class="badge {{ 'b-bad' if r.detail.startswith('failed') else 'b-info' }}">{{ r.kind.replace('_', ' ') }}</span></td>
+<td>{% if r.enquiry_id %}<a href="{{ url_for('enquiry', eid=r.enquiry_id) }}">{{ r.ref }}</a><div class="small muted">{{ r.name }}</div>{% else %}<span class="muted">system</span>{% endif %}</td><td>{{ r.detail }}</td><td class="small">{{ r.actor }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No activity yet.</td></tr>{% endfor %}</table></div>
+<div class="pager">{% if page > 1 %}<a class="btn ghost" href="{{ url_for('activity', kind=kind, page=page-1) }}">← Newer</a>{% endif %}<span class="muted small">Page {{ page }} of {{ pages }}</span>{% if page < pages %}<a class="btn ghost" href="{{ url_for('activity', kind=kind, page=page+1) }}">Older →</a>{% endif %}</div>
+{% endblock %}
